@@ -1,5 +1,6 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,480 +10,1914 @@
     <style>
         /* --- CSS VARIABLES (Vardaan Theming) --- */
         :root {
-            --yellow-bg: #fff9c4; --yellow-border: #fbc02d;
-            --green-bg: #e8f5e9;  --green-border: #43a047;
-            --blue-bg: #e3f2fd;   --blue-border: #1e88e5;
-            --pink-bg: #fce4ec;   --pink-border: #d81b60;
-            --text-main: #000000; --paper-bg: #ffffff;
-            --accent-purple: #7e57c2; --meta-text: #666666;
-            --toggle-bg: #eee; --toggle-border: #ccc; --icon-fill: #000;
-            --red-border: #d32f2f;
+            /* Light Mode Palette */
+            --yellow-bg: #fff9c4;
+            --yellow-border: #fbc02d;
+            --green-bg: #e8f5e9;
+            --green-border: #43a047;
+            --blue-bg: #e3f2fd;
+            --blue-border: #1e88e5;
+            --pink-bg: #fce4ec;
+            --pink-border: #d81b60;
+            --purple-bg: #f3e5f5;
+            --purple-border: #8e24aa;
+            --orange-bg: #fff3e0;
+            --orange-border: #f57c00;
+            --text-main: #000000;
+            --paper-bg: #ffffff;
+            --accent-purple: #7e57c2;
+            --meta-text: #555555;
+            --example-bg: rgba(255, 255, 255, 0.7);
+            --example-text: #333333;
+            --toggle-bg: #eeeeee;
+            --toggle-border: #cccccc;
+            --icon-fill: #111111;
+            --card-border: #e0e0e0;
+            --card-bg: #fcfcfc;
+            --tag-bg: #e2e8f0;
+            --tag-text: #1e293b;
         }
+
+        /* --- DARK MODE VARIABLES --- */
         html.dark-mode {
-            --yellow-bg: #3f3a00; --yellow-border: #fdd835;
-            --green-bg: #0f2e13;  --green-border: #81c784;
-            --blue-bg: #0d1b2a;   --blue-border: #64b5f6;
-            --pink-bg: #300815;   --pink-border: #f06292;
-            --text-main: #e0e0e0; --paper-bg: #121212;
-            --accent-purple: #d1c4e9; --meta-text: #aaaaaa;
-            --toggle-bg: #333; --toggle-border: #555; --icon-fill: #fff;
-            --red-border: #ff8a80;
+            --yellow-bg: #3f3a00;
+            --yellow-border: #fdd835;
+            --green-bg: #0f2e13;
+            --green-border: #81c784;
+            --blue-bg: #0d1b2a;
+            --blue-border: #64b5f6;
+            --pink-bg: #300815;
+            --pink-border: #f06292;
+            --purple-bg: #2a1130;
+            --purple-border: #ba68c8;
+            --orange-bg: #331900;
+            --orange-border: #ffb74d;
+            --text-main: #e2e8f0;
+            --paper-bg: #090d16;
+            --accent-purple: #d1c4e9;
+            --meta-text: #94a3b8;
+            --example-bg: rgba(255, 255, 255, 0.08);
+            --example-text: #cbd5e1;
+            --toggle-bg: #1e293b;
+            --toggle-border: #334155;
+            --icon-fill: #f8fafc;
+            --card-border: #1e293b;
+            --card-bg: #0f172a;
+            --tag-bg: #1e293b;
+            --tag-text: #94a3b8;
         }
-        * { box-sizing: border-box; }
-        body { background-color: var(--paper-bg); margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: var(--text-main); overflow-x: hidden; transition: background-color 0.3s ease, color 0.3s ease; }
-        
-        .watermark-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: center; pointer-events: none; z-index: 9999; mix-blend-mode: multiply; }
-        .watermark-image { opacity: 0.1; max-width: 80%; }
-        html.dark-mode .watermark-overlay { mix-blend-mode: screen; }
-        html.dark-mode .watermark-image { filter: invert(1); opacity: 0.15; }
 
-        .paper-sheet { background-color: var(--paper-bg); width: 210mm; max-width: 100%; margin: 0 auto; padding: 20mm; box-sizing: border-box; border: none; transition: background-color 0.3s ease; }
+        /* --- GLOBAL LAYOUT --- */
+        * {
+            box-sizing: border-box;
+        }
 
-        /* BRANDING HEADER & FOOTER */
-        .branding-header { text-align: center; margin-bottom: 5px; border-bottom: 3px double var(--blue-border); padding-bottom: 15px; }
-        .institute-name { font-size: 2.2rem; font-weight: 800; color: var(--blue-border); text-transform: uppercase; letter-spacing: 3px; }
-        .top-branding-note { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 0 12px; padding: 8px 0 0; color: var(--meta-text); }
-        .chapter-name-banner { text-align: center; margin: 6px 0 0; }
-        .chapter-name-title { margin: 0; font-size: 1.2rem; font-weight: 700; color: var(--pink-border); text-transform: uppercase; letter-spacing: 0.6px; }
-        .created-by { font-size: 1rem; font-weight: normal; }
-        .powered-by-label { font-family: Georgia, serif; font-style: italic; color: var(--pink-border); }
-        .powered-by-brand { font-family: Georgia, serif; font-style: italic; font-weight: 700; color: #000; }
-        html.dark-mode .powered-by-brand { color: #fff; }
-        html.dark-mode .vardaan-logo { filter: brightness(0) invert(1); }
-        .heart-red { color: #d32f2f; }
-        .branding-footer { text-align: center; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--toggle-border); color: var(--meta-text); }
+        body {
+            background-color: var(--paper-bg);
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-main);
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            line-height: 1.75;
+        }
 
-        /* TYPOGRAPHY */
-        h1 { font-size: 2.2rem; color: var(--blue-border); text-align: center; margin-top: 5px; margin-bottom: 20px; text-transform: uppercase; border-bottom: 2px solid var(--blue-border); padding-bottom: 10px; }
-        h2 { font-size: 1.6rem; color: var(--pink-border); margin-top: 40px; border-left: 5px solid var(--pink-border); padding-left: 15px; font-weight: 700; clear: both; }
-        h3 { font-size: 1.3rem; color: var(--accent-purple); margin-top: 25px; margin-bottom: 10px; } /* Removed underline here */
-        p, li { font-size: 1.05rem; line-height: 1.8; margin-bottom: 10px; }
-        
-        /* BOXES */
-        .blue-box { background-color: var(--blue-bg); border: 2px solid var(--blue-border); border-radius: 8px; padding: 20px; margin: 25px 0; position: relative; }
-        .green-box { background-color: var(--green-bg); border: 2px solid var(--green-border); border-radius: 8px; padding: 20px; margin: 25px 0; position: relative; }
-        .yellow-box { background-color: var(--yellow-bg); border: 2px solid var(--yellow-border); border-radius: 8px; padding: 20px; margin: 25px 0; position: relative; }
-        .pink-box { background-color: var(--pink-bg); border: 2px solid var(--pink-border); border-radius: 8px; padding: 20px; margin: 25px 0; position: relative; }
-        .box-label { position: absolute; top: -12px; right: 20px; background: var(--paper-bg); padding: 2px 10px; font-weight: bold; font-size: 0.8rem; text-transform: uppercase; border: 2px solid; border-radius: 4px; }
-        .blue-box .box-label { color: var(--blue-border); border-color: var(--blue-border); }
-        .green-box .box-label { color: var(--green-border); border-color: var(--green-border); }
-        .yellow-box .box-label { color: #f9a825; border-color: var(--yellow-border); }
-        .pink-box .box-label { color: var(--pink-border); border-color: var(--pink-border); }
-
-        /* DATA TABLE */
-        .data-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.95rem; }
-        .data-table th { background-color: var(--blue-border); color: #ffffff; padding: 10px 14px; text-align: left; font-weight: 700; }
-        .data-table td { padding: 9px 14px; border-bottom: 1px solid var(--toggle-border); vertical-align: top; }
-        .data-table tr:nth-child(even) { background-color: var(--blue-bg); }
-        html.dark-mode .data-table th { background-color: #1565c0; }
-        
-        /* THEME TOGGLE */
-        .theme-toggle { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border-radius: 50%; background: var(--toggle-bg); border: none; cursor: pointer; z-index: 1000; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: all 0.3s ease; }
-        .icon-sun, .icon-moon { position: absolute; transition: all 0.5s ease; stroke: var(--icon-fill); }
-        .icon-sun { opacity: 0; transform: scale(0.5) rotate(-90deg); }
-        html.dark-mode .icon-moon { opacity: 0; transform: scale(0.5) rotate(90deg); }
-        html.dark-mode .icon-sun  { opacity: 1; transform: scale(1) rotate(0deg); }
-
-        /* INFOGRAPHIC CSS */
-        .infographic-section { margin-top: 40px; font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif; color: var(--text-main); }
-        .ribbon-title { text-align: center; position: relative; margin: 40px 0 30px; }
-        .ribbon-title span { display: inline-block; background: var(--paper-bg); border: 2px solid #e53935; color: #e53935; padding: 8px 30px; font-weight: bold; font-size: 1.4rem; position: relative; z-index: 1; }
-        .ribbon-title::before { content: ""; position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: #e53935; z-index: 0; }
-        .ribbon-title::after { content: ""; position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: #e53935; margin-top: 4px; z-index: 0; }
-        
-        .info-grid { display: flex; flex-direction: column; gap: 20px; }
-        
-        .info-card { border: 2px solid; border-radius: 12px; padding: 12px; background: transparent; display: flex; flex-direction: row; gap: 15px; align-items: flex-start; }
-        .info-card-content { flex: 1; }
-        .info-card h3 { margin-top: 0; font-size: 1.15rem; font-weight: bold; padding: 6px 12px; display: inline-block; border-radius: 6px; border: 2px solid; }
-        .info-card ul { list-style: none; padding-left: 5px; margin-top: 10px; }
-        .info-card li { margin-bottom: 8px; position: relative; padding-left: 20px; font-size: 0.95rem; line-height: 1.5; }
-        .info-card li::before { content: "★"; position: absolute; left: 0; color: inherit; font-size: 1.1rem; top: -2px; }
-        .info-card p { font-size: 0.95rem; }
-        .info-card-image { width: 180px; flex-shrink: 0; display: flex; align-items: center; }
-        .highlight { background-color: rgba(255, 235, 59, 0.4); padding: 0 4px; border-radius: 2px; font-weight: bold; }
-        
-        /* Dynamic Image Blending (Light/Dark mode) */
-        .content-image {
-            width: 100%;
-            border-radius: 8px;
+        /* --- WATERMARK OVERLAY --- */
+        .watermark-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            pointer-events: none;
+            z-index: 999;
+            transition: all 0.3s ease;
             mix-blend-mode: multiply;
         }
+
+        .watermark-image {
+            opacity: 0.12;
+            max-width: 80%;
+            transition: all 0.3s ease;
+        }
+
+        html.dark-mode .watermark-overlay {
+            mix-blend-mode: screen;
+        }
+
+        html.dark-mode .watermark-image {
+            filter: invert(1);
+            opacity: 0.14;
+        }
+
+        /* --- PAPER SHEET CONTAINER --- */
+        .paper-sheet {
+            background-color: var(--paper-bg);
+            width: 210mm;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 20mm 16mm;
+            box-sizing: border-box;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+
+        /* --- BRANDING HEADER --- */
+        .branding-header {
+            text-align: center;
+            margin-bottom: 5px;
+            border-bottom: 3px double var(--blue-border);
+            padding-bottom: 14px;
+        }
+
+        .institute-name {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--blue-border);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .system-name {
+            font-size: 1.05rem;
+            color: var(--meta-text);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .contact-info {
+            font-size: 0.9rem;
+            color: var(--meta-text);
+            margin-top: 8px;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .top-branding-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0 16px;
+            padding: 8px 0 0;
+            color: var(--meta-text);
+            font-size: 0.95rem;
+        }
+
+        .created-by {
+            font-weight: normal;
+        }
+
+        .powered-by-label {
+            font-family: Georgia, serif;
+            font-style: italic;
+            color: var(--pink-border);
+        }
+
+        .powered-by-brand {
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-weight: 700;
+            color: #000;
+        }
+
+        html.dark-mode .powered-by-brand {
+            color: #fff;
+        }
+
+        html.dark-mode .vardaan-logo {
+            filter: brightness(0) invert(1);
+        }
+
+        .heart-red {
+            color: #d32f2f;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 {
+            font-size: 2.2rem;
+            color: var(--blue-border);
+            text-align: center;
+            margin-top: 15px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--blue-border);
+            padding-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-size: 1.55rem;
+            color: var(--pink-border);
+            margin-top: 45px;
+            margin-bottom: 16px;
+            border-left: 6px solid var(--pink-border);
+            padding-left: 14px;
+            font-weight: 700;
+            clear: both;
+            letter-spacing: 0.5px;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            color: var(--accent-purple);
+            margin-top: 28px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        p,
+        li {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        ul,
+        ol {
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: inherit;
+        }
+
+        /* --- BOXES --- */
+        .blue-box,
+        .green-box,
+        .yellow-box,
+        .pink-box,
+        .purple-box,
+        .orange-box {
+            border-radius: 8px;
+            padding: 22px 20px 18px;
+            margin: 28px 0;
+            position: relative;
+            display: flow-root;
+        }
+
+        .blue-box {
+            background-color: var(--blue-bg);
+            border: 2px solid var(--blue-border);
+        }
+
+        .green-box {
+            background-color: var(--green-bg);
+            border: 2px solid var(--green-border);
+        }
+
+        .yellow-box {
+            background-color: var(--yellow-bg);
+            border: 2px solid var(--yellow-border);
+        }
+
+        .pink-box {
+            background-color: var(--pink-bg);
+            border: 2px solid var(--pink-border);
+        }
+
+        .purple-box {
+            background-color: var(--purple-bg);
+            border: 2px solid var(--purple-border);
+        }
+
+        .orange-box {
+            background-color: var(--orange-bg);
+            border: 2px solid var(--orange-border);
+        }
+
+        .box-label {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--paper-bg);
+            padding: 2px 12px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            border: 2px solid;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .blue-box .box-label {
+            color: var(--blue-border);
+            border-color: var(--blue-border);
+        }
+
+        .green-box .box-label {
+            color: var(--green-border);
+            border-color: var(--green-border);
+        }
+
+        .yellow-box .box-label {
+            color: #d97706;
+            border-color: var(--yellow-border);
+        }
+
+        .pink-box .box-label {
+            color: var(--pink-border);
+            border-color: var(--pink-border);
+        }
+
+        .purple-box .box-label {
+            color: var(--purple-border);
+            border-color: var(--purple-border);
+        }
+
+        .orange-box .box-label {
+            color: var(--orange-border);
+            border-color: var(--orange-border);
+        }
+
+        /* --- VISUAL REFERENCE / IMAGE CONTAINER --- */
+        .visual-reference-card {
+            background-color: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 10px;
+            padding: 18px;
+            margin: 26px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+        }
+
+        .visual-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .visual-tag {
+            background: var(--blue-border);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .visual-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--pink-border);
+        }
+
+        .visual-img-container {
+            width: 100%;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        /* Rule compliant image styling */
+        .chapter-figure,
+        .chapter-image,
+        .content-image {
+            display: block;
+            width: 100%;
+            max-width: 760px;
+            height: auto;
+            margin: 12px auto;
+            border-radius: 6px;
+            mix-blend-mode: multiply;
+            transition: all 0.3s ease;
+        }
+
+        html.dark-mode .chapter-figure,
+        html.dark-mode .chapter-image,
         html.dark-mode .content-image {
             filter: invert(1) hue-rotate(180deg);
             mix-blend-mode: screen;
         }
 
-        /* Card Colors */
-        .card-green { border-color: #4caf50; }
-        .card-green h3 { background-color: #e8f5e9; color: #2e7d32; border-color: #4caf50; }
-        .card-green li::before { color: #4caf50; }
-        
-        .card-pink { border-color: #e91e63; }
-        .card-pink h3 { background-color: #fce4ec; color: #c2185b; border-color: #e91e63; }
-        .card-pink li::before { color: #e91e63; }
-        
-        .card-purple { border-color: #9c27b0; }
-        .card-purple h3 { background-color: #f3e5f5; color: #7b1fa2; border-color: #9c27b0; }
-        .card-purple li::before { color: #9c27b0; }
-        
-        .card-blue { border-color: #2196f3; }
-        .card-blue h3 { background-color: #e3f2fd; color: #1565c0; border-color: #2196f3; }
-        .card-blue li::before { color: #2196f3; }
+        .visual-fallback-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 24px 16px;
+            border: 2px dashed var(--meta-text);
+            border-radius: 8px;
+            margin: 10px auto;
+            font-size: 0.95rem;
+            font-weight: 600;
+            max-width: 760px;
+        }
 
-        .card-orange { border-color: #ff9800; }
-        .card-orange h3 { background-color: #fff3e0; color: #ef6c00; border-color: #ff9800; }
-        .card-orange li::before { color: #ff9800; }
-        
-        .full-width { flex-direction: row; }
-        
+        .visual-spec-box {
+            background: var(--example-bg);
+            border-left: 4px solid var(--accent-purple);
+            padding: 12px 16px;
+            border-radius: 0 6px 6px 0;
+            margin-top: 12px;
+            font-size: 0.92rem;
+            color: var(--example-text);
+            line-height: 1.6;
+        }
+
+        .visual-spec-box strong {
+            color: var(--text-main);
+        }
+
+        .prompt-relevance {
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px dashed var(--card-border);
+            font-size: 0.88rem;
+            color: var(--meta-text);
+        }
+
+        /* --- DATA TABLES --- */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            font-size: 0.98rem;
+        }
+
+        .data-table th {
+            background-color: var(--blue-border);
+            color: #ffffff;
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 700;
+            border: 1px solid var(--blue-border);
+        }
+
+        .data-table td {
+            padding: 11px 14px;
+            border: 1px solid var(--card-border);
+            vertical-align: top;
+        }
+
+        .data-table tr:nth-child(even) {
+            background-color: var(--blue-bg);
+        }
+
+        html.dark-mode .data-table th {
+            background-color: #1565c0;
+            border-color: #1565c0;
+        }
+
+        /* --- THEME TOGGLE BUTTON --- */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--toggle-bg);
+            border: 1px solid var(--toggle-border);
+            cursor: pointer;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .icon-sun,
+        .icon-moon {
+            position: absolute;
+            transition: all 0.5s ease;
+            stroke: var(--icon-fill);
+        }
+
+        .icon-sun {
+            opacity: 0;
+            transform: scale(0.5) rotate(-90deg);
+        }
+
+        html.dark-mode .icon-moon {
+            opacity: 0;
+            transform: scale(0.5) rotate(90deg);
+        }
+
+        html.dark-mode .icon-sun {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+        /* --- BRANDING FOOTER --- */
+        .branding-footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 25px;
+            border-top: 1px solid var(--toggle-border);
+            color: var(--meta-text);
+        }
+
+        .branding-footer .created-by {
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .branding-footer .powered-by {
+            font-size: 0.95rem;
+            color: var(--pink-border);
+            font-style: italic;
+        }
+
+        /* --- PRINT STYLING --- */
         @media print {
-            body { background-color: #ffffff !important; color: #000000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .paper-sheet { width: 100% !important; margin: 0 !important; padding: 0 !important; }
-            .theme-toggle { display: none !important; }
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .paper-sheet {
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .theme-toggle {
+                display: none !important;
+            }
+
+            .watermark-overlay {
+                mix-blend-mode: multiply !important;
+                opacity: 0.1 !important;
+            }
+
+            .chapter-figure,
+            .chapter-image,
+            .content-image {
+                filter: none !important;
+                mix-blend-mode: multiply !important;
+            }
         }
     </style>
 </head>
+
 <body>
 
-<div class="watermark-overlay">
-    <img src="https://res.cloudinary.com/dxwszplz7/image/upload/v1765105606/VARDAAN_watermark_jxdqqb.jpg" alt="Vardaan Watermark" class="watermark-image">
-</div>
+    <!-- WATERMARK COMPONENT -->
+    <div class="watermark-overlay">
+        <img src="https://res.cloudinary.com/dxwszplz7/image/upload/v1765105606/VARDAAN_watermark_jxdqqb.jpg"
+            alt="Vardaan Watermark" class="watermark-image">
+    </div>
 
-<button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
-    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="5"></circle>
-        <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-        <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-    </svg>
-</button>
+    <!-- THEME TOGGLE COMPONENT -->
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Light and Dark Mode">
+        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+    </button>
 
-<div class="paper-sheet">
-    <!-- HEADER STARTS -->
-    <div class="branding-header">
-        <div class="institute-name">Vardaan Learning Institute</div>
-    </div>
-    <div class="top-branding-note">
-        <span class="created-by">Created by <strong>Team Vardaan</strong> with <span class="heart-red" aria-hidden="true">&hearts;</span></span>
-        <span aria-hidden="true">|</span>
-        <span class="powered-by-label">Powered by</span>
-        <a href="https://vardaancomet.com" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
-            <img src="https://res.cloudinary.com/dxwszplz7/image/upload/v1783346988/Vardaan_Comet_bg_removed_hpjuhv.png" alt="Vardaan Comet Logo" class="vardaan-logo" style="height: 24px; width: auto;">
-            <span class="powered-by-brand">VARDAAN COMET</span>
-        </a>
-    </div>
-    <div class="chapter-name-banner">
-        <h1 class="chapter-name-title">Chapter 2: Nationalism in India</h1>
-    </div>
-    <!-- HEADER ENDS -->
-    
-    <div class="infographic-section">
-    
+    <!-- MAIN DOCUMENT CONTAINER -->
+    <div class="paper-sheet">
+
+        <!-- BRANDING HEADER -->
+        <div class="branding-header">
+            <div class="institute-name">Vardaan Learning Institute</div>
+            <div class="system-name">Class 10 History • Comprehensive Master Notes</div>
+            <div class="contact-info">
+                <span>🌐 vardaanlearning.com</span>
+                <span>📞 9508841336</span>
+                <span>Team Vardaan ❤️</span>
+            </div>
+        </div>
+
+        <div class="top-branding-note">
+            <span class="created-by">Created by <strong>Team Vardaan</strong> with <span class="heart-red"
+                    aria-hidden="true">&hearts;</span></span>
+            <span aria-hidden="true">|</span>
+            <span class="powered-by-label">Powered by</span>
+            <a href="https://vardaancomet.com" target="_blank" rel="noopener noreferrer"
+                style="color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+                <img src="https://res.cloudinary.com/dxwszplz7/image/upload/v1783346988/Vardaan_Comet_bg_removed_hpjuhv.png"
+                    alt="Vardaan Comet Logo" class="vardaan-logo" style="height: 24px; width: auto;">
+                <span class="powered-by-brand">VARDAAN COMET</span>
+            </a>
+        </div>
+
+        <!-- CHAPTER TITLE -->
+        <h1>Chapter 2: Nationalism in India</h1>
+
+        <!-- CHAPTER INTRODUCTORY OVERVIEW -->
         <div class="blue-box">
-            <span class="box-label">Introduction</span>
-            <strong>The Rise of Nationalism in India:</strong>
+            <span class="box-label">Chapter Overview</span>
+            <p><strong>Nationalism in Europe vs. Nationalism in India:</strong></p>
             <ul>
-                <li><strong>Connection to Europe:</strong> In Europe, modern nationalism led to the creation of nation-states, where citizens shared a common identity and history.</li>
-                <li><strong>A New Identity in India:</strong> The rise of nationalism gave Indians a new identity and a sense of belonging to one nation.</li>
-                <li><strong>Forging Unity:</strong> New symbols (flag), songs (Vande Mataram), and ideas helped unite diverse communities.</li>
-                <li><strong>Anti-Colonial Link:</strong> The feeling of being oppressed by the British acted as a common bond that united different groups of Indians.</li>
-                <li><strong>Different Experiences:</strong> Every class and group felt the impact of British rule differently; their ideas of freedom were also different.</li>
-                <li><strong>Role of Congress:</strong> Under Mahatma Gandhi, Congress tried to bring these different groups together, though achieving this unity often involved conflicts.</li>
+                <li>In Europe, modern nationalism came to be associated with the formation of <strong>nation-states</strong>, shifting people’s understanding of identity and belonging through new borders, languages, and state institutions.</li>
+                <li>In India and many colonial societies, the growth of modern nationalism was intimately connected to the <strong>anti-colonial movement</strong>. People discovered their unity in the process of their common struggle against British exploitation.</li>
+                <li>The shared experience of oppression under colonialism acted as a common bond. However, different social groups (peasants, tribals, merchants, industrial workers, women) experienced British rule differently, and their notions of <strong>Swaraj (freedom)</strong> were not identical.</li>
+                <li>Under the leadership of <strong>Mahatma Gandhi</strong>, the Indian National Congress attempted to forge these diverse groups into a unified mass movement, though this unity was often accompanied by internal negotiations, tensions, and conflict.</li>
+            </ul>
+        </div>
+
+        <!-- ========================================== -->
+        <h2>Chronological Timeline of Key Events (1913 – 1942)</h2>
+        <!-- ========================================== -->
+
+        <p>A comprehensive chronological overview of the landmark milestones in the Indian National Movement covered in this chapter:</p>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width: 18%;">Year / Date</th>
+                    <th style="width: 32%;">Historical Event</th>
+                    <th>Significance &amp; Board Focus</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1913 – 1918</strong></td>
+                    <td>First World War Period</td>
+                    <td>Huge spike in British defence spending, war loans, custom duties raised, income tax introduced; prices doubled causing severe distress.</td>
+                </tr>
+                <tr>
+                    <td><strong>January 1915</strong></td>
+                    <td>Mahatma Gandhi Returns to India</td>
+                    <td>Returned from South Africa after pioneering Satyagraha against racist laws. Preached soul-force and non-violent mass resistance.</td>
+                </tr>
+                <tr>
+                    <td><strong>1917</strong></td>
+                    <td>Champaran Satyagraha (Bihar)</td>
+                    <td>First satyagraha in India; supported peasants against oppressive European indigo plantation owners (tinkathia system).</td>
+                </tr>
+                <tr>
+                    <td><strong>1917</strong></td>
+                    <td>Kheda Satyagraha (Gujarat)</td>
+                    <td>Supported peasants hit by crop failure and plague epidemic demanding relaxation of land revenue collection.</td>
+                </tr>
+                <tr>
+                    <td><strong>1918</strong></td>
+                    <td>Ahmedabad Mill Strike (Gujarat)</td>
+                    <td>Organised satyagraha among cotton mill workers demanding a 35% wage increase and better working hours.</td>
+                </tr>
+                <tr>
+                    <td><strong>1918–19 &amp; 1920–21</strong></td>
+                    <td>Crop Failures &amp; Influenza Epidemic</td>
+                    <td>Acute food shortages; 1921 Census recorded 12 to 13 million deaths due to famines and the epidemic.</td>
+                </tr>
+                <tr>
+                    <td><strong>March 1919</strong></td>
+                    <td>Rowlatt Act Passed &amp; Khilafat Committee</td>
+                    <td>Rowlatt Act allowed 2 years detention without trial. Khilafat Committee formed in Bombay by Muhammad Ali and Shaukat Ali.</td>
+                </tr>
+                <tr>
+                    <td><strong>6 April 1919</strong></td>
+                    <td>Nationwide Rowlatt Hartal</td>
+                    <td>Gandhi called for a countrywide strike (hartal); peaceful processions, shops closed, transport disrupted.</td>
+                </tr>
+                <tr>
+                    <td><strong>13 April 1919</strong></td>
+                    <td>Jallianwala Bagh Massacre (Amritsar)</td>
+                    <td>General Dyer blocked exits and fired on peaceful crowd celebrating Baisakhi and protesting arrests; hundreds killed.</td>
+                </tr>
+                <tr>
+                    <td><strong>September 1920</strong></td>
+                    <td>Calcutta Congress Session</td>
+                    <td>Gandhi convinced leaders of the need to launch a Non-Cooperation Movement in support of Khilafat as well as Swaraj.</td>
+                </tr>
+                <tr>
+                    <td><strong>October 1920</strong></td>
+                    <td>Oudh Kisan Sabha Formed</td>
+                    <td>Set up by Jawaharlal Nehru, Baba Ramchandra, and others in Awadh to organize peasant grievances against talukdars.</td>
+                </tr>
+                <tr>
+                    <td><strong>December 1920</strong></td>
+                    <td>Nagpur Congress Session</td>
+                    <td>Compromise reached between conflicting groups; the Non-Cooperation programme was formally adopted.</td>
+                </tr>
+                <tr>
+                    <td><strong>January 1921</strong></td>
+                    <td>Non-Cooperation-Khilafat Movement Begins</td>
+                    <td>Movement unfolds in towns, rural countryside (Awadh), tribal areas (Gudem Hills), and Assam tea plantations.</td>
+                </tr>
+                <tr>
+                    <td><strong>1921 – 1922</strong></td>
+                    <td>Economic Boycott Surge</td>
+                    <td>Import of foreign cloth dropped by half, from Rs 102 crore to Rs 57 crore; picketing of foreign cloth and liquor shops.</td>
+                </tr>
+                <tr>
+                    <td><strong>February 1922</strong></td>
+                    <td>Chauri Chaura Incident &amp; Withdrawal</td>
+                    <td>Violent clash in Gorakhpur where 22 policemen were killed inside a burned police post; Gandhi called off the movement.</td>
+                </tr>
+                <tr>
+                    <td><strong>1922 – 1923</strong></td>
+                    <td>Formation of Swaraj Party</td>
+                    <td>Formed by C.R. Das and Motilal Nehru within Congress to contest council elections under Government of India Act 1919.</td>
+                </tr>
+                <tr>
+                    <td><strong>May 1924</strong></td>
+                    <td>Alluri Sitaram Raju Captured &amp; Executed</td>
+                    <td>Ended the two-year militant tribal guerrilla war in the Gudem Hills of Andhra Pradesh. Raju became a legendary folk hero.</td>
+                </tr>
+                <tr>
+                    <td><strong>1927</strong></td>
+                    <td>Establishment of FICCI</td>
+                    <td>Federation of Indian Chambers of Commerce and Industries founded by G.D. Birla and Purshottamdas Thakurdas.</td>
+                </tr>
+                <tr>
+                    <td><strong>1928</strong></td>
+                    <td>Simon Commission &amp; Bardoli Satyagraha</td>
+                    <td>Simon Commission arrived ("Go Back Simon"); Lala Lajpat Rai assaulted by police. Vallabhbhai Patel led Bardoli Satyagraha in Gujarat.</td>
+                </tr>
+                <tr>
+                    <td><strong>1928</strong></td>
+                    <td>HSRA Founded at Ferozeshah Kotla</td>
+                    <td>Hindustan Socialist Republican Army founded in Delhi by Bhagat Singh, Jatin Das, and Ajoy Ghosh.</td>
+                </tr>
+                <tr>
+                    <td><strong>April 1929</strong></td>
+                    <td>Central Legislative Assembly Bombing</td>
+                    <td>Bhagat Singh and Batukeshwar Dutt threw non-lethal bombs and distributed leaflets: "To make the deaf hear."</td>
+                </tr>
+                <tr>
+                    <td><strong>October 1929</strong></td>
+                    <td>Lord Irwin's Vague Offer</td>
+                    <td>Announced a vague offer of "dominion status" in an unspecified future and a Round Table Conference.</td>
+                </tr>
+                <tr>
+                    <td><strong>December 1929</strong></td>
+                    <td>Lahore Congress Session (Purna Swaraj)</td>
+                    <td>Presided over by Jawaharlal Nehru; formalised demand for Complete Independence (Purna Swaraj).</td>
+                </tr>
+                <tr>
+                    <td><strong>26 January 1930</strong></td>
+                    <td>First Independence Day Celebrations</td>
+                    <td>Pledge taken across India for complete independence and severance from British colonial exploitation.</td>
+                </tr>
+                <tr>
+                    <td><strong>31 January 1930</strong></td>
+                    <td>Gandhi's 11 Demands to Lord Irwin</td>
+                    <td>Ultimatum sent to Viceroy Irwin including the abolition of salt tax; rejected by 11 March deadline.</td>
+                </tr>
+                <tr>
+                    <td><strong>12 March – 6 April 1930</strong></td>
+                    <td>The Historic Salt March (Dandi March)</td>
+                    <td>Gandhi walked 240 miles with 78 volunteers from Sabarmati to Dandi; broke Salt Law on 6 April, launching Civil Disobedience.</td>
+                </tr>
+                <tr>
+                    <td><strong>April – May 1930</strong></td>
+                    <td>Arrests of Ghaffar Khan and Gandhi</td>
+                    <td>Peshawar mass demonstrations faced armoured cars; Sholapur workers attacked British institutions. Over 100,000 arrested.</td>
+                </tr>
+                <tr>
+                    <td><strong>5 March 1931</strong></td>
+                    <td>Gandhi-Irwin Pact</td>
+                    <td>Movement suspended; Gandhi agreed to attend 2nd Round Table Conference; British agreed to release political prisoners.</td>
+                </tr>
+                <tr>
+                    <td><strong>December 1931</strong></td>
+                    <td>Second Round Table Conference Fails</td>
+                    <td>Deadlock over separate electorates; Gandhi returned empty-handed; relaunched Civil Disobedience in 1932 (lasted till 1934).</td>
+                </tr>
+                <tr>
+                    <td><strong>September 1932</strong></td>
+                    <td>Poona Pact Signed</td>
+                    <td>Pact between Gandhi and Dr. B.R. Ambedkar; Depressed Classes got reserved seats in general electorate rather than separate electorates.</td>
+                </tr>
+                <tr>
+                    <td><strong>14 July / 8 August 1942</strong></td>
+                    <td>Quit India Movement Launched</td>
+                    <td>Wardha resolution endorsed at Bombay AICC; Gandhi gave the clarion call: <strong>"Do or Die"</strong> (Karo ya Maro).</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ========================================== -->
+        <h2>1. The First World War, Khilafat and Non-Cooperation</h2>
+        <!-- ========================================== -->
+
+        <p>In the years following 1919, the national movement entered a transformative phase, spreading to new geographical areas, incorporating new social strata, and forging innovative methods of mass agitation.</p>
+
+        <h3>1.1 Economic and Political Consequences of World War I</h3>
+        <p>The First World War (1914–1918) created an entirely new socio-economic and political landscape in India:</p>
+        <ul>
+            <li><strong>Ballooning Defence Expenditure:</strong> Britain financed its war expenditures through war loans and by exponentially increasing taxes on Indian subjects. Customs duties were sharply raised, and an <strong>income tax</strong> was introduced for the very first time.</li>
+            <li><strong>Runaway Inflation:</strong> Extreme price rise occurred between 1913 and 1918, where prices of basic necessities doubled, pushing the poor and working classes into severe deprivation.</li>
+            <li><strong>Forced Recruitment in Rural Areas:</strong> British administrators forced rural villagers into the army to fight European campaigns, provoking intense and widespread resentment throughout the countryside.</li>
+            <li><strong>Crop Failures &amp; Famines (1918–19 &amp; 1920–21):</strong> Severe droughts led to catastrophic crop failures in multiple regions, causing acute food shortages.</li>
+            <li><strong>Deadly Influenza Epidemic:</strong> Simultaneously, an influenza epidemic swept through the country. According to the <strong>Census of 1921</strong>, between <strong>12 to 13 million people perished</strong> due to the combined onslaught of famines and disease.</li>
+            <li><strong>Post-War Disillusionment:</strong> Common citizens had endured these immense sacrifices expecting economic relief and constitutional progress once the war ended. When British repression intensified instead, the country was ripe for mass revolution.</li>
+        </ul>
+
+        <!-- VISUAL REFERENCE 1: ROWLATT SATYAGRAHA PROCESSION -->
+        <div class="visual-reference-card">
+            <div class="visual-header">
+                <span class="visual-tag">Visual Reference • NCERT Fig. 1</span>
+                <span class="visual-title">Mass Processions during the Rowlatt Satyagraha (6 April 1919)</span>
+            </div>
+            <div class="visual-img-container">
+                <img src="Images/fig1_rowlatt_procession.png" alt="Mass Processions on the streets during the Rowlatt Satyagraha, 6 April 1919" class="chapter-figure" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="visual-fallback-box" style="display:none;">
+                    <span>📷 Visual Placement: [Images/fig1_rowlatt_procession.png]</span>
+                </div>
+            </div>
+            <div class="visual-spec-box">
+                <strong>Target Image Description &amp; Composition Details:</strong>
+                Historical archival photograph depiction of a massive public demonstration on 6 April 1919 in Bombay. Thousands of Indian citizens in traditional early 20th-century attire (kurtas, dhotis, pagris, caps) filling a broad avenue flanked by colonial-era stone buildings. Commercial shops are shuttered tight in observation of the countrywide hartal. Banners with nationalist slogans, crowds stretching far into the background, black and white sepia vintage finish, sharp documentary realism.
+                <div class="prompt-relevance">
+                    <strong>CBSE Exam Relevance:</strong> Demonstrates the first nationwide mass agitation organised by Mahatma Gandhi against the oppressive Rowlatt Act.
+                </div>
+            </div>
+        </div>
+
+        <h3>1.2 The Idea and Philosophy of Satyagraha</h3>
+        <p>In January 1915, Mahatma Gandhi returned to India from South Africa, where he had successfully developed and tested a novel technique of mass struggle known as <strong>Satyagraha</strong>.</p>
+
+        <div class="blue-box">
+            <span class="box-label">Concept</span>
+            <strong>The Philosophy of Satyagraha:</strong>
+            <ul>
+                <li><strong>Meaning:</strong> Composed of two Sanskrit words: <em>Satya</em> (Truth) and <em>Agraha</em> (Insistence or holding firmly). It represents the pure power of truth and soul-force.</li>
+                <li><strong>Core Tenet:</strong> If the cause is just and the battle is against injustice, physical force is entirely unnecessary. A satyagrahi wins without hatred, anger, or seeking vengeance.</li>
+                <li><strong>Appealing to Conscience:</strong> Instead of coercing an opponent through violence, the oppressor's moral conscience must be awakened so they see and acknowledge the truth.</li>
+                <li><strong>Supreme Dharma:</strong> Gandhiji believed that the eternal principle of <strong>non-violence (Ahimsa)</strong> was the ultimate moral law that could unite all Indians regardless of caste, creed, or province.</li>
+            </ul>
+        </div>
+
+        <!-- VISUAL REFERENCE 2: VOLKSRUST MARCH (SOUTH AFRICA) -->
+        <div class="visual-reference-card">
+            <div class="visual-header">
+                <span class="visual-tag">Visual Reference • NCERT Fig. 2</span>
+                <span class="visual-title">Indian Workers in South Africa March through Volksrust (6 November 1913)</span>
+            </div>
+            <div class="visual-img-container">
+                <img src="Images/fig2_volksrust_march.png" alt="Indian workers in South Africa march through Volksrust, 6 November 1913" class="chapter-figure" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="visual-fallback-box" style="display:none;">
+                    <span>📷 Visual Placement: [Images/fig2_volksrust_march.png]</span>
+                </div>
+            </div>
+            <div class="visual-spec-box">
+                <strong>Target Image Description &amp; Composition Details:</strong>
+                Archival vintage illustration of Mahatma Gandhi leading thousands of Indian indentured laborers and miners across the open, dusty terrain from Newcastle to Transvaal through Volksrust, South Africa (6 November 1913). Marchers carry cloth bundles, wearing humble working clothes, resolute expressions. Gandhi is at the head of the column in simple dress, colonial authorities looking on from the perimeter. Authentic historic sepia photograph style.
+                <div class="prompt-relevance">
+                    <strong>CBSE Exam Relevance:</strong> Marks the early proving ground of Satyagraha against racial discrimination before Gandhiji's return to India.
+                </div>
+            </div>
+        </div>
+
+        <div class="green-box">
+            <span class="box-label">NCERT Source A</span>
+            <strong>Mahatma Gandhi on Satyagraha (Soul-Force vs. Passive Resistance):</strong><br>
+            <em>"It is said of 'passive resistance' that it is the weapon of the weak, but the power which is the subject of this article can be used only by the strong. This power is not passive resistance; indeed it calls for intense activity... Satyagraha is pure soul-force. Truth is the very substance of the soul. In it burns the flame of love. Non-violence is the supreme dharma... The hundreds of millions in India can never carry arms. They have made the religion of non-violence their own."</em>
+        </div>
+
+        <h3>Three Early Experiments with Satyagraha in India (1917–1918)</h3>
+        <p>Before launching nationwide campaigns, Gandhi applied Satyagraha to address specific local grievances in three key regions:</p>
+        <ol>
+            <li><strong>Champaran Satyagraha (1917, Bihar):</strong> Gandhi travelled to north Bihar to inspire and organize poor peasants fighting against the oppressive European indigo plantation owners under the exploitative <em>tinkathia</em> system. It was Gandhi’s first successful satyagraha on Indian soil.</li>
+            <li><strong>Kheda Satyagraha (1917, Gujarat):</strong> Supported the peasants of Kheda district whose crops had failed due to drought and who were struck by a plague epidemic. Unable to pay the revenue, they demanded that the colonial administration relax the tax collection. Vallabhbhai Patel joined Gandhi during this struggle.</li>
+            <li><strong>Ahmedabad Mill Strike (1918, Gujarat):</strong> Gandhi intervened in a dispute between Indian cotton mill owners and workers in Ahmedabad. The mill owners wanted to withdraw the plague bonus, while workers demanded a 35% wage increase and improved working conditions. Gandhi undertook a fast unto death, convincing the owners to concede the wage hike.</li>
+        </ol>
+
+        <h3>1.3 The Rowlatt Act (1919)</h3>
+        <p>Buoyed by these initial regional successes, Mahatma Gandhi decided in 1919 to launch a nationwide Satyagraha against the proposed <strong>Rowlatt Act (1919)</strong>, officially known as the Anarchical and Revolutionary Crimes Act.</p>
+
+        <div class="yellow-box">
+            <span class="box-label">Exam Focus</span>
+            <strong>Key Features &amp; Public Outrage over the Rowlatt Act:</strong>
+            <ul>
+                <li><strong>Undemocratic Passage:</strong> Rushed through the Imperial Legislative Council despite the united and vehement opposition of every Indian member (including Mohammad Ali Jinnah and Madan Mohan Malaviya).</li>
+                <li><strong>Repressive Powers:</strong> Vested colonial authorities with sweeping powers to suppress political activities, censor publications, and arrest any person on suspicion of treason.</li>
+                <li><strong>Detention Without Trial:</strong> Allowed the British government to imprison political suspects for <strong>up to two years without any trial or right of legal representation</strong> (popularly condemned as <em>"No Dalil, No Vakil, No Appeal"</em>).</li>
+                <li><strong>Gandhi's Response:</strong> Mahatma Gandhi organized a non-violent civil disobedience movement beginning with a countrywide <strong>Hartal on 6 April 1919</strong>. Rallies were organized across cities, railway workshop workers struck work, and commercial establishments pulled down shutters.</li>
+                <li><strong>Government Clampdown:</strong> Fearing disruption of vital communications (railway lines and telegraph wires), British officials detained local leaders in Amritsar (Dr. Saifuddin Kitchlew and Dr. Satyapal). Mahatma Gandhi was barred from entering Delhi. On 10 April 1919, police fired on a peaceful demonstration in Amritsar, provoking attacks on banks, post offices, and railway stations. Martial law was declared, and military command was handed over to <strong>Brigadier-General Reginald Dyer</strong>.</li>
+            </ul>
+        </div>
+
+        <h3>1.4 The Jallianwala Bagh Massacre (13 April 1919)</h3>
+        <p>On <strong>13 April 1919</strong>, the auspicious festival day of <strong>Baisakhi</strong>, one of the darkest and most brutal atrocities in modern colonial history was committed at Amritsar.</p>
+        <ul>
+            <li><strong>The Gathering:</strong> A large, unarmed crowd assembled in the enclosed open ground of Jallianwala Bagh. Some people had gathered to peacefully protest against the British government's new repressive laws and the arrest of their leaders. Many others were innocent villagers who had travelled to Amritsar to attend the annual Baisakhi cattle fair and were completely unaware of the martial law curfew imposed on the city.</li>
+            <li><strong>Dyer's Brutality:</strong> General Dyer marched in with British and Gurkha troops, sealed off the single narrow exit passage of the ground, and ordered his men to open fire directly upon the trapped, defenceless crowd without giving any warning to disperse.</li>
+            <li><strong>Casualties:</strong> Firing continued for 10 minutes until ammunition ran out. Hundreds of men, women, and children were slaughtered on the spot, and over a thousand were critically wounded. Many jumped into the park’s deep open well to escape the hail of bullets.</li>
+            <li><strong>Dyer's Stated Objective:</strong> When questioned later by the Hunter Commission, Dyer unrepentantly declared that his aim was <em>"to produce a moral effect"</em> and instill a sense of <em>"terror and awe"</em> in the minds of satyagrahis across Punjab.</li>
+            <li><strong>Brutal Retaliation &amp; Humiliation:</strong> As news of the massacre spread, enraged crowds took to the streets across northern India. Strikes, clashes with police, and attacks on government installations erupted. The British responded with barbaric brutality: satyagrahis were publicly flogged, forced to crawl on their stomachs on the roads (General Dyer's infamous <em>crawling orders</em>), and forced to rub their noses on the earth and perform <em>salaam</em> to all British officers. Villages around Gujranwala (now in Pakistan) were subjected to aerial bombardment.</li>
+            <li><strong>Withdrawal:</strong> Horrified by the escalation of widespread retaliatory violence, Mahatma Gandhi called off the Rowlatt Satyagraha.</li>
+        </ul>
+
+        <!-- VISUAL REFERENCE 3: GENERAL DYER'S CRAWLING ORDERS -->
+        <div class="visual-reference-card">
+            <div class="visual-header">
+                <span class="visual-tag">Visual Reference • NCERT Fig. 3</span>
+                <span class="visual-title">General Dyer's 'Crawling Orders' in Amritsar (Punjab, 1919)</span>
+            </div>
+            <div class="visual-img-container">
+                <img src="Images/fig3_crawling_orders.png" alt="General Dyer's 'crawling orders' being administered by British soldiers, Amritsar, Punjab, 1919" class="chapter-figure" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="visual-fallback-box" style="display:none;">
+                    <span>📷 Visual Placement: [Images/fig3_crawling_orders.png]</span>
+                </div>
+            </div>
+            <div class="visual-spec-box">
+                <strong>Target Image Description &amp; Composition Details:</strong>
+                A grim, historically accurate archival scene set in a narrow brick lane of Amritsar, April 1919. Armed British soldiers with bayoneted rifles and pith helmets stand guard, forcing ordinary Indian citizens to crawl on all fours through the dusty street under the notorious "crawling order". The citizens show anguish and humiliation, high brick houses on either side, harsh sunlight casting stark shadows, authentic black and white vintage photographic style.
+                <div class="prompt-relevance">
+                    <strong>CBSE Exam Relevance:</strong> Documents the extreme colonial humiliation inflicted upon Indian citizens after the Jallianwala Bagh massacre.
+                </div>
+            </div>
+        </div>
+
+        <h3>1.5 The Khilafat Issue and the Call for Hindu-Muslim Unity</h3>
+        <p>Although the Rowlatt Satyagraha had sparked wide public mobilization, Gandhi realized it was still largely confined to major cities and towns. To build an invincible all-India mass movement, he knew it was vital to bring <strong>Hindus and Muslims</strong> under a unified national banner. The <strong>Khilafat issue</strong> provided this historic bridge.</p>
+        <ul>
+            <li><strong>Background of Khilafat:</strong> The First World War concluded with the total defeat of the Ottoman Empire (Turkey). Widespread rumors circulated that the victorious Allied powers were going to impose a humiliating and punitive treaty on the Ottoman Emperor, who was revered worldwide as the <strong>Khalifa</strong> (the spiritual and temporal leader of Sunni Muslims).</li>
+            <li><strong>Formation of Khilafat Committee:</strong> To defend the Khalifa’s temporal sovereignty and holy places, the <strong>Khilafat Committee</strong> was established in Bombay in <strong>March 1919</strong> by dynamic young Muslim leaders, prominently the Ali brothers—<strong>Muhammad Ali and Shaukat Ali</strong>—alongside Maulana Abul Kalam Azad.</li>
+            <li><strong>Gandhiji's Strategic Vision:</strong> The Ali brothers met Gandhi to discuss coordinated mass action. Gandhi recognized this as a rare opportunity to unite the two largest communities of India.</li>
+            <li><strong>Calcutta Congress Session (September 1920):</strong> In a special session, Gandhi persuaded senior Congress leaders of the immense need to launch a combined <strong>Non-Cooperation Movement</strong> in support of both the Khilafat cause and the demand for <strong>Swaraj</strong>.</li>
+        </ul>
+
+        <h3>1.6 Why Non-Cooperation? (Gandhiji's Philosophy in <em>Hind Swaraj</em>)</h3>
+        <p>In his landmark book <strong><em>Hind Swaraj</em> (1909)</strong>, Mahatma Gandhi put forward a profound critique of British imperial rule:</p>
+        <div class="pink-box">
+            <span class="box-label">Core Philosophy</span>
+            <em>"British rule was established in India with the cooperation of Indians, and has survived only because of this cooperation. If Indians refused to cooperate, British rule in India would collapse within a year, and Swaraj would come."</em>
+        </div>
+
+        <h3>1.7 Planned Stages of the Non-Cooperation Movement</h3>
+        <p>Gandhi proposed that Non-Cooperation should unfold systematically in progressive stages:</p>
+        <ol>
+            <li><strong>Stage 1 (Renunciation of Titles):</strong> Surrender of all government-awarded honors, titles, and honorary municipal offices. (Rabindranath Tagore renounced his British Knighthood; Gandhi surrendered his <em>Kaisar-i-Hind</em> gold medal).</li>
+            <li><strong>Stage 2 (Complete Boycott):</strong> Systematic boycott of government-controlled civil services, the colonial army, police, judicial courts, legislative councils, schools, colleges, and all foreign goods.</li>
+            <li><strong>Stage 3 (Full Civil Disobedience):</strong> In the event that the colonial government resorted to armed suppression, a full-scale civil disobedience campaign, including the non-payment of taxes, would be launched.</li>
+        </ol>
+
+        <p><strong>The Tussle and the Nagpur Compromise (1920):</strong> During the summer of 1920, Gandhi and Shaukat Ali toured the nation mobilizing popular support. Within the Congress, however, many leaders were apprehensive. They were reluctant to boycott the impending <strong>provincial council elections scheduled for November 1920</strong> and feared that mass mobilization might trigger widespread violence. From September to December 1920, intense debates raged within the party. Finally, at the <strong>Nagpur Congress Session in December 1920</strong>, a historic compromise was hammered out, and the Non-Cooperation programme was officially adopted.</p>
+
+        <!-- ========================================== -->
+        <h2>2. Differing Strands within the Movement</h2>
+        <!-- ========================================== -->
+
+        <p>The Non-Cooperation-Khilafat Movement was launched in <strong>January 1921</strong>. Diverse social strata participated, each bringing their own distinct aspirations. While all rallied around the banner of <strong>Swaraj</strong>, the term held vastly different meanings for different communities.</p>
+
+        <h3>2.1 The Movement in the Towns</h3>
+        <p>In urban centers, the movement was spearheaded by the educated middle class:</p>
+        <ul>
+            <li><strong>Educational Boycott:</strong> Thousands of students left government-run schools and colleges; headmasters, professors, and teachers tendered resignations. Prominent lawyers (including Motilal Nehru, C.R. Das, Asaf Ali, and C. Rajagopalachari) gave up their lucrative legal practices.</li>
+            <li><strong>Council Boycott:</strong> Provincial legislative elections were boycotted across most provinces. The notable exception was <strong>Madras</strong>, where the <strong>Justice Party</strong> (representing non-Brahmans) contested elections. They believed that entering the council was the only avenue for non-Brahmans to access administrative power, which had historically been the exclusive domain of Brahmans.</li>
+            <li><strong>Economic Boycott:</strong> The economic impact was immediate and dramatic:
+                <ul>
+                    <li>Foreign goods were systematically boycotted, liquor shops were picketed, and foreign garments were gathered and burned in massive public bonfires.</li>
+                    <li>Between 1921 and 1922, the <strong>import of foreign cloth was cut in half</strong>, dropping from <strong>Rs 102 crore to Rs 57 crore</strong>.</li>
+                    <li>Traders and financiers refused to handle imported textiles or finance foreign commerce.</li>
+                    <li>As citizens discarded imported attire and adopted Indian garments, domestic production in Indian handloom weavers and textile mills witnessed an unprecedented boom.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <!-- VISUAL REFERENCE 4: BOYCOTT OF FOREIGN CLOTH -->
+        <div class="visual-reference-card">
+            <div class="visual-header">
+                <span class="visual-tag">Visual Reference • NCERT Fig. 4</span>
+                <span class="visual-title">The Boycott and Public Bonfire of Foreign Cloth (July 1922)</span>
+            </div>
+            <div class="visual-img-container">
+                <img src="Images/fig4_cloth_boycott.png" alt="The boycott of foreign cloth, July 1922. Foreign cloth was seen as the symbol of Western economic and cultural domination" class="chapter-figure" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="visual-fallback-box" style="display:none;">
+                    <span>📷 Visual Placement: [Images/fig4_cloth_boycott.png]</span>
+                </div>
+            </div>
+            <div class="visual-spec-box">
+                <strong>Target Image Description &amp; Composition Details:</strong>
+                A dynamic street rally in July 1922 showing a massive public bonfire of European imported clothes in a bustling town square. Indian nationalists dressed in pure white homespun khadi joyfully cast rolls of British textiles into blazing flames. Smoke and sparks rise into the air, crowds surround the fire waving nationalist tricolour swaraj flags, banners overhead in Hindi reading boycott slogans. Archival historical documentary styling.
+                <div class="prompt-relevance">
+                    <strong>CBSE Exam Relevance:</strong> Illustrates the economic dimension of Non-Cooperation, which devastated Lancashire textile exports.
+                </div>
+            </div>
+        </div>
+
+        <div class="yellow-box">
+            <span class="box-label">Important Exam Question</span>
+            <strong>Why did the Non-Cooperation Movement gradually slow down in the cities?</strong>
+            <ol>
+                <li><strong>High Cost of Khadi:</strong> Hand-spun Khadi cloth was significantly more expensive to produce than mass-produced, machine-made Lancashire mill cloth. Poor urban laborers could simply not afford to wear Khadi on a permanent basis.</li>
+                <li><strong>Lack of Alternative National Institutions:</strong> For a boycott of British institutions to succeed sustainably, parallel Indian educational institutions had to be set up. These national schools and colleges were very slow to come up.</li>
+                <li><strong>Economic Survival:</strong> Weary students and teachers were eventually forced to trickle back to government-run schools and colleges, while lawyers rejoined work in British judicial courts to earn their livelihoods.</li>
+            </ol>
+        </div>
+
+        <h3>2.2 Peasant Rebellion in the Countryside (Awadh Peasant Movement)</h3>
+        <p>From the cities, Non-Cooperation quickly spread to the agrarian countryside, incorporating the struggles of peasants against feudal landlordism:</p>
+        <ul>
+            <li><strong>The Awadh Context:</strong> In Awadh (United Provinces), the peasantry was led by <strong>Baba Ramchandra</strong>—a sanyasi who had earlier lived in Fiji as an indentured laborer.</li>
+            <li><strong>Grievances:</strong> Peasants suffered under <strong>talukdars</strong> and wealthy landlords who demanded exorbitantly high rents and dozens of supplementary cesses (taxes). Peasants were forced to perform <strong>Begar</strong> (forced labor on landlords' farms without any wages). As tenants, they had zero security of tenure; they were regularly evicted (<em>bedakhli</em>) to prevent them from acquiring any permanent rights over the land.</li>
+            <li><strong>Demands of the Movement:</strong> The peasant movement demanded:
+                1) Significant reduction of land revenue.
+                2) Complete abolition of *begar*.
+                3) Social boycott of oppressive landlords.</li>
+            <li><strong>Nai-Dhobi Bandhs:</strong> Village panchayats organized disciplined strikes known as <em>nai-dhobi bandhs</em>, depriving oppressive landlords of the essential services of village barbers and washermen.</li>
+            <li><strong>Formation of Oudh Kisan Sabha:</strong> In June 1920, <strong>Jawaharlal Nehru</strong> toured Awadh villages, sitting with peasants to document their plight. In October 1920, the <strong>Oudh Kisan Sabha</strong> was founded, headed by Jawaharlal Nehru, Baba Ramchandra, and a few others. Within a month, more than <strong>300 branches</strong> were established across the region.</li>
+            <li><strong>Congress Unease over Violent Outbreaks:</strong> When Non-Cooperation began in 1921, the Congress sought to integrate the Awadh struggle into the wider movement. However, the peasantry acted in ways that alarmed the Congress leadership: talukdar residences and merchant shops were attacked, grain hoards were seized, and local leaders invoked Gandhi’s name to claim that <em>no taxes were to be paid and land was to be redistributed among the poor</em>.</li>
+        </ul>
+
+        <div class="green-box">
+            <span class="box-label">NCERT Source B</span>
+            <strong>Jawaharlal Nehru Addressing Peasants at Rae Bareli (6 January 1921):</strong><br>
+            On 6 January 1921, colonial police fired upon peasants near Rae Bareli. Stopped by the police from visiting the firing site, an agitated Nehru addressed the gathered peasants:<br>
+            <em>"They behaved as brave men, calm and unruffled in the face of danger... For a moment my blood was up, non-violence was almost forgotten... The thought of the great leader (Gandhiji) came to me, and I saw the kisans seated and standing near me, less excited, more peaceful than I was... I spoke to them in all humility on non-violence... and they heeded me and peacefully dispersed."</em>
+        </div>
+
+        <div class="blue-box">
+            <span class="box-label">Historical Fact</span>
+            <strong>The Bardoli Satyagraha (1928):</strong> In 1928, <strong>Vallabhbhai Patel</strong> led a historic peasant movement in Bardoli, a taluka in Gujarat, protesting against a steep 22% enhancement of land revenue by the colonial government. Under Patel's masterly leadership, the peasants refused to pay the enhanced revenue despite property confiscation. The government was forced to appoint an inquiry and scale down the tax. This success earned Vallabhbhai Patel the revered title of <strong>"Sardar"</strong> from the women of Bardoli.
+        </div>
+
+        <h3>2.3 Tribal Peasant Movement in Gudem Hills (Andhra Pradesh)</h3>
+        <p>In the <strong>Gudem Hills of Andhra Pradesh</strong>, tribal peasants interpreted Swaraj in an entirely different, militant fashion:</p>
+        <ul>
+            <li><strong>Grievances over Forest Laws:</strong> The colonial administration had cordoned off vast forest areas under the Forest Acts, declaring them <strong>Reserved Forests</strong>. Tribals were barred from grazing their cattle or collecting fuelwood, edible roots, and forest produce. Their traditional livelihoods were destroyed, and their customary ancestral rights were denied. Furthermore, the British forced them into <strong>Begar</strong> for constructing mountain roads.</li>
+            <li><strong>Leadership of Alluri Sitaram Raju:</strong> A charismatic figure who claimed extraordinary divine powers: he claimed he could make accurate astrological prophecies, heal the sick, and survive fatal bullet wounds. Captivated by him, tribal rebels proclaimed him an <strong>incarnation of God</strong>.</li>
+            <li><strong>Raju's Ideology:</strong> Raju praised Mahatma Gandhi, professed inspiration from the Non-Cooperation Movement, and successfully persuaded tribal people to wear Khadi and give up alcohol. However, he strongly disagreed with non-violence, asserting that India could only be liberated through <strong>armed force and guerrilla warfare</strong>.</li>
+            <li><strong>Militant Guerrilla Warfare:</strong> The Gudem rebels carried out guerrilla warfare, raiding British police stations, seizing ammunition, and attempting to assassinate British colonial officials. Raju was captured and executed in <strong>May 1924</strong>, becoming an enduring folk hero of Indian tribal resistance.</li>
+        </ul>
+
+        <h3>2.4 Swaraj in the Plantations (Assam Tea Gardens)</h3>
+        <p>For tea garden laborers in Assam, the concept of freedom had a very immediate, tangible meaning:</p>
+        <ul>
+            <li><strong>The Inland Emigration Act of 1859:</strong> Under this draconian colonial statute, plantation laborers were legally forbidden from leaving the tea gardens without written official permission, which in practice was almost never granted. They lived under conditions of bonded servitude.</li>
+            <li><strong>Meaning of Swaraj:</strong> For them, Swaraj meant the <strong>right to move freely in and out of the enclosed tea estates</strong> and the liberty to retain links with their ancestral home villages.</li>
+            <li><strong>Mass Defiance:</strong> When news of the Non-Cooperation Movement reached the plantations, thousands of workers defied British managers, abandoned the tea estates, and set off for their home villages, believing that <em>Gandhi Raj</em> was arriving and everyone would be gifted land.</li>
+            <li><strong>Tragic Fate:</strong> They never reached their destination. Stranded en route by railway and river steamer strikes, they were intercepted by British colonial police and brutally beaten up.</li>
+        </ul>
+
+        <h3>2.5 The Chauri Chaura Incident and Withdrawal of Non-Cooperation (February 1922)</h3>
+        <p>In <strong>February 1922</strong>, the nationwide movement was abruptly called off following a violent catastrophe:</p>
+        <ul>
+            <li><strong>The Incident:</strong> At <strong>Chauri Chaura in Gorakhpur district (United Provinces)</strong>, a peaceful procession in a local bazaar was fired upon by the police. The furious crowd retaliated by chasing the police into their station and setting the entire police station on fire. <strong>22 policemen were burned alive inside</strong>.</li>
+            <li><strong>Withdrawal by Gandhi:</strong> Deeply heartbroken by this descent into violence, Mahatma Gandhi immediately announced the withdrawal of the Non-Cooperation Movement on <strong>12 February 1922</strong>. He believed that the Indian masses were not yet adequately trained in the rigorous moral discipline of non-violent resistance and required further spiritual preparation before taking on mass struggles.</li>
+        </ul>
+
+        <!-- VISUAL REFERENCE 5: CHAURI CHAURA POLICE STATION -->
+        <div class="visual-reference-card">
+            <div class="visual-header">
+                <span class="visual-tag">Visual Reference • NCERT Fig. 5</span>
+                <span class="visual-title">The Charred Ruins of Chauri Chaura Police Station (February 1922)</span>
+            </div>
+            <div class="visual-img-container">
+                <img src="Images/fig5_chauri_chaura.png" alt="Chauri Chaura, 1922. At Chauri Chaura in Gorakhpur, a peaceful demonstration turned into a violent clash with the police" class="chapter-figure" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="visual-fallback-box" style="display:none;">
+                    <span>📷 Visual Placement: [Images/fig5_chauri_chaura.png]</span>
+                </div>
+            </div>
+            <div class="visual-spec-box">
+                <strong>Target Image Description &amp; Composition Details:</strong>
+                A somber archival documentary photograph depicting the smoldering, burned-out brick structure of the rural colonial police station at Chauri Chaura (Gorakhpur, UP), February 1922. Broken wooden carts, debris, and ash litter the foreground; distant villagers look on from the fields under a muted sky. High-contrast vintage black and white documentary photography.
+                <div class="prompt-relevance">
+                    <strong>CBSE Exam Relevance:</strong> Explains the specific violent event that caused Mahatma Gandhi to call an immediate halt to the Non-Cooperation Movement.
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <h2>3. Towards Civil Disobedience</h2>
+        <!-- ========================================== -->
+
+        <p>Following the withdrawal of Non-Cooperation, the national movement experienced strategic divergence within the Congress, set against the backdrop of two major geopolitical factors in the late 1920s.</p>
+
+        <h3>3.1 Internal Debate: Council Entry vs. Radical Mass Agitation</h3>
+        <p>Following the arrest of Gandhi in March 1922, two distinct ideological viewpoints emerged within the Congress:</p>
+        <ul>
+            <li><strong>The Pro-Changers (Swaraj Party):</strong> Leaders like <strong>C.R. Das</strong> and <strong>Motilal Nehru</strong> felt exhausted by continuous mass struggles and argued for entering the provincial legislative councils established by the Government of India Act of 1919. They established the <strong>Swaraj Party</strong> within the Congress to oppose British policies from within the legislative councils, advocate constitutional reforms, and demonstrate that the councils were autocratic sham bodies.</li>
+            <li><strong>The No-Changers &amp; Young Radicals:</strong> Younger leaders such as <strong>Jawaharlal Nehru</strong> and <strong>Subhas Chandra Bose</strong> vigorously opposed council entry, demanding full-scale mass mobilization and pressing for nothing less than complete national independence (<em>Purna Swaraj</em>).</li>
+        </ul>
+
+        <h3>3.2 Two Crucial Factors Shaping Indian Politics in the Late 1920s</h3>
+        <p>Two external developments decisively reshuffled Indian political priorities leading into 1930:</p>
+        <ol>
+            <li><strong>The Worldwide Economic Depression:</strong> Beginning in 1929, the global economic crash triggered a collapse in agricultural commodity prices. In India, agricultural prices began declining in 1926 and plummeted after 1930. As international demand fell and export markets dried up, peasants found it impossible to sell their harvest or pay the colonial government’s revenue demands. By 1930, the countryside was in complete turmoil.</li>
+            <li><strong>The Simon Commission (1927–1928):</strong>
+                <ul>
+                    <li>Constituted by the British Tory government under <strong>Sir John Simon</strong> to review the constitutional system in India and recommend future changes.</li>
+                    <li><strong>Universal Indian Outrage:</strong> The statutory commission had <strong>not a single Indian member</strong>; all seven members were British politicians.</li>
+                    <li><strong>Protests &amp; Martyrdom:</strong> When the Simon Commission landed in Bombay in February 1928, it was greeted with black flag demonstrations and the famous universal slogan: <strong>"Go Back Simon"</strong>. All major political parties, including the Congress and the Muslim League, joined hands in protest. During a peaceful demonstration in Lahore, the venerable leader <strong>Lala Lajpat Rai</strong> was assaulted by British police batons and succumbed to his injuries, igniting fierce revolutionary fury across the country.</li>
+                </ul>
+            </li>
+        </ol>
+
+        <!-- VISUAL REFERENCE 6: CONGRESS LEADERS AT ALLAHABAD / SIMON COMMISSION -->
+        <div class="visual-reference-card">
+            <div class="visual-header">
+                <span class="visual-tag">Visual Reference • NCERT Fig. 6</span>
+                <span class="visual-title">Meeting of Congress Leaders at Allahabad (1931)</span>
+            </div>
+            <div class="visual-img-container">
+                <img src="Images/fig6_allahabad_meeting.png" alt="Meeting of Congress leaders at Allahabad, 1931 with Mahatma Gandhi, Sardar Patel, Jawaharlal Nehru, Subhas Chandra Bose" class="chapter-figure" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="visual-fallback-box" style="display:none;">
+                    <span>📷 Visual Placement: [Images/fig6_allahabad_meeting.png]</span>
+                </div>
+            </div>
+            <div class="visual-spec-box">
+                <strong>Target Image Description &amp; Composition Details:</strong>
+                Archival group portrait of key Indian nationalist leaders gathered at an open veranda meeting in Allahabad in 1931. Seated together are Mahatma Gandhi, Sardar Vallabhbhai Patel on the left, a youthful Jawaharlal Nehru on the far right, and Subhas Chandra Bose. Dressed in handspun khadi kurtas and dhotis, deep in strategic discussion, natural morning sunlight, fine archival portrait detailing.
+                <div class="prompt-relevance">
+                    <strong>CBSE Exam Relevance:</strong> Captures the pivotal leadership alignment between senior and young radical Congress leaders shaping the national movement.
+                </div>
+            </div>
+        </div>
+
+        <h3>3.3 Lord Irwin's Vague Offer and the Historic Lahore Session (1929)</h3>
+        <p>In an effort to defuse the brewing storm, Viceroy Lord Irwin announced in <strong>October 1929</strong> a vague promise of <em>"dominion status"</em> for India at some unspecified future date, along with an invitation to a <strong>Round Table Conference</strong> in London. This ambiguous promise failed to satisfy nationalist aspirations.</p>
+
+        <div class="yellow-box">
+            <span class="box-label">Landmark Resolution</span>
+            <strong>The Lahore Congress Session (December 1929) &amp; Purna Swaraj:</strong>
+            <ul>
+                <li>Presided over by <strong>Jawaharlal Nehru</strong>, the Lahore session formally passed the historic resolution declaring <strong>Purna Swaraj (Complete Independence)</strong> as the goal of the national movement.</li>
+                <li>The session declared that <strong>26 January 1930</strong> would be celebrated throughout India as <strong>Independence Day</strong>, with people taking a solemn pledge to struggle for complete separation from British colonial rule.</li>
+                <li>(It was to honor this historic date that 26 January was later selected as the enforcement date for the Constitution of India in 1950, creating Republic Day).</li>
             </ul>
         </div>
 
         <div class="green-box">
-            <span class="box-label">The Big Picture</span>
-            This chapter covers the story of Indian nationalism from the 1920s, focusing on the <strong>Non-Cooperation Movement</strong> and the <strong>Civil Disobedience Movement</strong>.
-            <img src="Images/timeline_flowchart.svg" alt="Timeline Flowchart" class="content-image" style="margin-top: 15px; width: 100%; display: block; margin-left: auto; margin-right: auto;">
+            <span class="box-label">NCERT Source C</span>
+            <strong>The Independence Day Pledge (26 January 1930):</strong><br>
+            <em>"We believe that it is the inalienable right of the Indian people, as of any other people, to have freedom and to enjoy the fruits of their toil and have the necessities of life... We believe also that if any government deprives a people of these rights and oppresses them, the people have a further right to alter it or to abolish it. The British Government in India has not only deprived the Indian people of their freedom but has based itself on the exploitation of the masses, and has ruined India economically, politically, culturally, and spiritually. We believe, therefore, that India must sever the British connection and attain Purna Swaraj or Complete Independence."</em>
         </div>
 
-        <div class="ribbon-title">
-            <span>1. FIRST WORLD WAR, KHILAFAT & NON-COOPERATION</span>
-        </div>
-        
-        <div class="info-grid">
-            
-            <!-- WW1 -->
-            <div class="info-card card-blue full-width">
-                <div class="info-card-content">
-                    <h3>Impact of the First World War</h3>
-                    <p>After 1919, the national movement spread to new areas and involved new social groups.</p>
-                    <ul>
-                        <li><strong>Economic Problems:</strong> Increased defence spending was paid for by war loans and increasing taxes. Customs duties were raised, and a new income tax was introduced. Prices of everyday goods doubled (1913-1918), causing extreme hardship.</li>
-                        <li><strong>Social Problems:</strong> Forced recruitment in rural areas for the army caused widespread anger.</li>
-                        <li><strong>Other Hardships:</strong> In 1918-19 & 1920-21, crops failed leading to severe food shortages, followed by a deadly influenza epidemic. About 12-13 million people died.</li>
-                    </ul>
-                </div>
+        <h3>3.4 Salt as a Symbol of Resistance and Gandhi's 11 Demands</h3>
+        <p>The celebrations of 26 January 1930 initially attracted modest public attention. Mahatma Gandhi recognized that the abstract concept of *Purna Swaraj* needed to be connected to an everyday, tangible grievance experienced by all citizens.</p>
+        <ul>
+            <li><strong>Why Salt?</strong> Salt was an indispensable, daily food ingredient consumed equally by the richest landlord and the poorest peasant. The colonial government imposed a <strong>heavy tax on salt</strong> and maintained an exclusive <strong>government monopoly on its manufacture</strong>. Gandhi declared that this tax revealed the cruelest and most oppressive face of British colonial exploitation.</li>
+            <li><strong>The 11 Demands:</strong> On <strong>31 January 1930</strong>, Gandhi sent a formal letter to Viceroy Lord Irwin stating 11 demands. These spanned wide-ranging interests—from the abolition of the salt tax and 50% reduction in land revenue to protective duties on foreign cloth and the release of all political prisoners—so that every segment of Indian society could unite.</li>
+            <li><strong>The Ultimatum:</strong> Gandhi stated that if the demands were not met by <strong>11 March 1930</strong>, the Congress would launch a civil disobedience movement. Irwin refused to negotiate, setting the stage for direct action.</li>
+        </ul>
 
+        <h3>3.5 The Historic Salt March (Dandi March)</h3>
+        <p>On <strong>12 March 1930</strong>, Mahatma Gandhi launched the historic Salt March from his Sabarmati Ashram in Ahmedabad:</p>
+        <ul>
+            <li><strong>Participants &amp; Distance:</strong> Accompanied by <strong>78 trusted satyagrahi volunteers</strong>, Gandhi marched on foot over <strong>240 miles</strong> to the coastal village of <strong>Dandi</strong> on the shores of Gujarat.</li>
+            <li><strong>The Journey:</strong> The march took <strong>24 days</strong>, with volunteers walking roughly 10 miles a day. Thousands of villagers lined the roads to hear Gandhi preach the message of peace, non-violence, and the true meaning of Swaraj.</li>
+            <li><strong>Breaking the Salt Law:</strong> On <strong>6 April 1930</strong>, Gandhi reached Dandi. After morning prayers, he walked down to the seashore, ceremonially picked up a fistful of natural salt, and boiled sea water to produce salt, openly breaking the British monopoly. This symbolic act officially inaugurated the <strong>Civil Disobedience Movement</strong>.</li>
+        </ul>
+
+        <!-- VISUAL REFERENCE 7: THE DANDI MARCH -->
+        <div class="visual-reference-card">
+            <div class="visual-header">
+                <span class="visual-tag">Visual Reference • NCERT Fig. 7</span>
+                <span class="visual-title">The Dandi March (March – April 1930)</span>
             </div>
-
-            <!-- Satyagraha -->
-            <div class="info-card card-orange full-width">
-                <div class="info-card-content">
-                    <h3>1.1 The Idea of Satyagraha</h3>
-                    <p>Mahatma Gandhi returned to India in Jan 1915 from South Africa, where he successfully fought racism with satyagraha.</p>
-                    <ul>
-                        <li><strong>What is Satyagraha?</strong> A philosophy based on the power of truth. If the cause is true and against injustice, physical force is not needed. A satyagrahi appeals to the conscience of the oppressor without violence. Gandhiji believed this <em>dharma</em> of non-violence could unite Indians.</li>
-                        <li><strong>Early Movements (1917-1918):</strong>
-                            <br>★ <strong>Champaran (1917):</strong> Inspired peasants against the oppressive plantation system in Bihar.
-                            <br>★ <strong>Kheda (1917):</strong> Supported Gujarat peasants demanding revenue relaxation due to crop failure & plague.
-                            <br>★ <strong>Ahmedabad (1918):</strong> Organised movement for cotton mill workers.
-                        </li>
-                    </ul>
+            <div class="visual-img-container">
+                <img src="Images/fig7_dandi_march.png" alt="The Dandi march. During the salt march Mahatma Gandhi was accompanied by 78 volunteers" class="chapter-figure" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="visual-fallback-box" style="display:none;">
+                    <span>📷 Visual Placement: [Images/fig7_dandi_march.png]</span>
                 </div>
-
             </div>
-
-            <!-- Rowlatt & Jallianwalla -->
-            <div class="info-card card-pink full-width">
-                <div class="info-card-content">
-                    <h3>1.2 Rowlatt Act & Jallianwalla Bagh (1919)</h3>
-                    <ul>
-                        <li><strong>Rowlatt Act:</strong> Passed hurriedly despite Indian opposition. It gave government immense power to repress political activities and detain prisoners without trial for 2 years. Gandhi called for a hartal on April 6, 1919.</li>
-                        <li><strong>British Repression:</strong> Scared of disrupted communication, British arrested local leaders; Gandhi was barred from Delhi. Police firing on April 10 led to martial law under General Dyer.</li>
-                        <li><strong>Jallianwalla Bagh Massacre (April 13, 1919):</strong> A large crowd gathered in Amritsar (some protesting, others for Baisakhi fair). Dyer blocked the exit and fired on the unarmed crowd, killing hundreds, to "produce a moral effect".</li>
-                        <li><strong>Aftermath:</strong> Huge crowds protested, strikes occurred. Government responded with brutal force (flogging, bombing). Gandhi called off the movement.</li>
-                    </ul>
+            <div class="visual-spec-box">
+                <strong>Target Image Description &amp; Composition Details:</strong>
+                Iconic historical photograph depiction of Mahatma Gandhi walking briskly with a long wooden lathi (staff) along a dusty rural pathway leading from Sabarmati to Dandi. Close behind him walk his 78 disciplined khadi-clad satyagrahis, including young men and women. Villagers line the edges of the pathway with folded hands in reverence, morning sunlight casting long dramatic shadows across the earth. Archival black and white photojournalism.
+                <div class="prompt-relevance">
+                    <strong>CBSE Exam Relevance:</strong> The defining imagery of the Salt Satyagraha, marking the launch of the Civil Disobedience Movement.
                 </div>
-
             </div>
-
-            <!-- Khilafat & Non-Cooperation -->
-            <div class="info-card card-purple full-width">
-                <div class="info-card-content">
-                    <h3>1.3 Khilafat Issue & Why Non-Cooperation?</h3>
-                    <p>Gandhi realised a broader movement was needed, requiring Hindu-Muslim unity.</p>
-                    <ul>
-                        <li><strong>Khilafat Issue:</strong> WW1 ended with Ottoman Empire's defeat. To defend the Khalifa (Islamic spiritual head), a Khilafat Committee was formed in Bombay (1919) by Muhammad Ali and Shaukat Ali.</li>
-                        <li><strong>Why Non-Cooperation?</strong> In <em>Hind Swaraj</em> (1909), Gandhi declared British rule survived only due to Indian cooperation. Refusing it would collapse the rule within a year.</li>
-                        <li><strong>The Plan:</strong> 
-                            1) Surrender of titles. 
-                            2) Boycott of civil services, army, police, courts, schools, foreign goods. 
-                            3) Full civil disobedience if repressed.
-                        </li>
-                        <li>Adopted officially at the Nagpur Congress session in December 1920.</li>
-                    </ul>
-                </div>
-
-            </div>
-
         </div>
 
-        <div class="ribbon-title">
-            <span>2. DIFFERING STRANDS WITHIN THE MOVEMENT</span>
-        </div>
+        <h3>3.6 Comparative Analysis: Non-Cooperation Movement vs. Civil Disobedience Movement</h3>
+        <p>A frequent and critical board exam question is the exact structural difference between these two mass movements:</p>
 
-        <div class="info-grid">
-            
-            <!-- Towns -->
-            <div class="info-card card-blue full-width">
-                <div class="info-card-content">
-                    <h3>2.1 The Movement in the Towns</h3>
-                    <ul>
-                        <li><strong>Middle-Class Participation:</strong> Thousands left government schools; lawyers gave up practice. Council elections were boycotted (except in Madras by the Justice Party).</li>
-                        <li><strong>Economic Impact:</strong> Foreign goods boycotted, liquor shops picketed, foreign cloth burnt in massive bonfires. Import of foreign cloth dropped by half (1921-22). Indian textile mills boosted.</li>
-                        <li><strong>Why it Slowed Down:</strong> Khadi was expensive for the poor. Lack of alternative Indian institutions meant students, teachers, and lawyers slowly returned to government jobs.</li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <!-- Countryside -->
-            <div class="info-card card-green full-width">
-                <div class="info-card-content">
-                    <h3>2.2 Rebellion in the Countryside</h3>
-                    <ul>
-                        <li><strong>Peasants in Awadh:</strong> Led by Baba Ramchandra against <em>talukdars</em> demanding high rents and <em>begar</em> (forced unpaid labor). Demanded revenue reduction. Oudh Kisan Sabha set up (Oct 1920). It turned violent as houses were attacked.</li>
-                        <li><strong>Tribals in Gudem Hills (Andhra):</strong> Angry at closed forest areas (preventing grazing/fuelwood collection). Led by <strong>Alluri Sitaram Raju</strong> (who claimed special powers). He admired Gandhi but believed India could only be freed by <strong>violence</strong>. They waged a militant guerrilla war.</li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <!-- Plantations -->
-            <div class="info-card card-orange full-width">
-                <div class="info-card-content">
-                    <h3>2.3 Swaraj in the Plantations</h3>
-                    <ul>
-                        <li><strong>Meaning of Swaraj:</strong> For Assam tea workers, it meant the right to move freely in and out of gardens and maintain links with home villages.</li>
-                        <li><strong>Inland Emigration Act (1859):</strong> Prevented workers from leaving without rarely-given permission.</li>
-                        <li><strong>Tragic End:</strong> Hearing of Non-Cooperation, thousands headed home believing "Gandhi Raj" was coming. Caught in a railway/steamer strike, they were brutally beaten by police.</li>
-                    </ul>
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="ribbon-title">
-            <span>3. TOWARDS CIVIL DISOBEDIENCE</span>
-        </div>
-
-        <div class="info-grid">
-            
-            <!-- Towards CDM -->
-            <div class="info-card card-pink full-width">
-                <div class="info-card-content">
-                    <h3>Withdrawal, Simon Commission &amp; Purna Swaraj</h3>
-                    <ul>
-                        <li><strong>Withdrawal (Feb 1922):</strong> Gandhi withdrew Non-Cooperation due to violence (e.g., Chauri Chaura incident where 22 police died). Swaraj Party formed by C.R. Das &amp; Motilal Nehru to contest council elections.</li>
-                        <li><strong>Simon Commission (1928):</strong> Sent to suggest constitutional changes, but had NO Indian members. Greeted with "Go back Simon".</li>
-                        <li><strong>Purna Swaraj:</strong> In Dec 1929 at the Lahore Congress (under J.L. Nehru), the demand for full independence was formalised. 26 Jan 1930 was declared Independence Day.</li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <!-- Salt March -->
-            <div class="info-card card-purple full-width">
-                <div class="info-card-content">
-                    <h3>3.1 The Salt March (Dandi March)</h3>
-                    <ul>
-                        <li><strong>Salt as Symbol:</strong> Consumed by all; the tax/monopoly on it showed the most oppressive face of British rule.</li>
-                        <li><strong>The March:</strong> Irwin rejected Gandhi's 11 demands. Gandhi and 78 volunteers marched 240 miles from Sabarmati to Dandi (24 days). On April 6, 1930, he broke the law by boiling seawater.</li>
-                        <li><strong>The Civil Disobedience Movement:</strong> People were now asked to BREAK colonial laws (not just non-cooperation). Massive boycotts and forest law violations followed.</li>
-                        <li><strong>Gandhi-Irwin Pact (1931):</strong> Gandhi called off the movement to attend the 2nd Round Table Conference. It failed, and upon returning to severe repression, he relaunched the movement, which lost momentum by 1934.</li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <!-- How Participants Saw It -->
-            <div class="info-card card-blue full-width">
-                <div class="info-card-content">
-                    <h3>3.2 How Participants Saw the Movement</h3>
-                    <ul>
-                        <li><strong>Rich Peasants (Patidars, Jats):</strong> Hard hit by trade depression. Swaraj meant struggle against high revenues. Disappointed when called off in 1931.</li>
-                        <li><strong>Poor Peasants:</strong> Wanted unpaid rent to landlords waived. Congress didn't support their "no rent" campaigns to avoid alienating rich peasants.</li>
-                        <li><strong>Business Classes:</strong> Wanted protection against imports. Swaraj meant no colonial business restrictions. Later feared socialism and disruption.</li>
-                        <li><strong>Working Classes:</strong> Mostly stayed away as industrialists got closer to Congress (except in Nagpur).</li>
-                        <li><strong>Women:</strong> Large-scale participation in protests and salt making. However, Congress long remained reluctant to give them authority positions.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Limits -->
-            <div class="info-card card-green full-width">
-                <div class="info-card-content">
-                    <h3>3.3 The Limits of Civil Disobedience</h3>
-                    <ul>
-                        <li><strong>Dalits:</strong> Long ignored by Congress fearing conservative Hindus. Gandhi called them <em>harijan</em> and fought for temple entry. Dr. B.R. Ambedkar formed Depressed Classes Association (1930) and demanded separate electorates.</li>
-                        <li><strong>Poona Pact (1932):</strong> After Gandhi fasted against separate electorates, Ambedkar agreed to reserved seats voted by the general electorate.</li>
-                        <li><strong>Muslims:</strong> Alienated post-Khilafat. Congress's association with Hindu Mahasabha worsened relations. Failed compromise in 1928 (M.R. Jayakar opposed Muslim League). Muslims feared Hindu majority domination.</li>
-                    </ul>
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="ribbon-title">
-            <span>4. THE SENSE OF COLLECTIVE BELONGING</span>
-        </div>
-
-        <div class="info-grid">
-            <div class="info-card card-orange full-width">
-                <div class="info-card-content">
-                    <h3>United Struggles & Cultural Processes</h3>
-                    <p>Nationalism spreads when people believe they are part of the same nation. This happened through united anti-colonial struggles and cultural processes:</p>
-                    <ul>
-                        <li><strong>Image of Bharat Mata:</strong> Created by Bankim Chandra Chattopadhyay (who wrote <em>Vande Mataram</em>). Abanindranath Tagore later painted her as calm, divine, and spiritual.</li>
-                        <li><strong>Folklore:</strong> Nationalists collected folk tales/songs (e.g., Rabindranath Tagore, Natesa Sastri) to restore pride in traditional culture damaged by outside forces.</li>
-                        <li><strong>Icons & Flags:</strong> Swadeshi tricolour (red/green/yellow) had 8 lotuses. By 1921, Gandhi designed the Swaraj flag (red/green/white) with a spinning wheel, symbolising self-help.</li>
-                        <li><strong>Reinterpretation of History:</strong> Countered the British view of Indians as backward by writing about India's glorious ancient achievements in science, art, and trade.</li>
-                        <li><strong>Problems:</strong> Glorifying a Hindu past alienated other communities.</li>
-                    </ul>
-                </div>
-
-            </div>
-        </div>
-        
-        <!-- CONCLUSION BOX -->
-        <div class="pink-box" style="margin-top: 40px;">
-            <span class="box-label">Conclusion</span>
-            <ul>
-                <li>A growing anger against colonial rule brought various groups into a common struggle.</li>
-                <li>Congress under Gandhi tried to organize these grievances into massive movements.</li>
-                <li>Different groups participated with their own specific hopes (freedom meant different things).</li>
-                <li>Despite internal conflicts and broken unity, a nation with many voices wanting freedom was emerging.</li>
-            </ul>
-        </div>
-
-        <!-- ============================= -->
-        <h2>Key Terms and Definitions (Glossary)</h2>
-    
         <table class="data-table">
-            <tr><th>Term</th><th>Definition</th></tr>
-            <tr><td><strong>Satyagraha</strong></td><td>A non-violent method of mass agitation emphasizing the power of truth and the need to search for truth.</td></tr>
-            <tr><td><strong>Rowlatt Act</strong></td><td>An oppressive act (1919) allowing the British to imprison political prisoners without trial for 2 years.</td></tr>
-            <tr><td><strong>Begar</strong></td><td>Forced labour that villagers were compelled to contribute without any payment.</td></tr>
-            <tr><td><strong>Boycott</strong></td><td>The refusal to deal and associate with people, or participate in activities, or buy and use things.</td></tr>
-            <tr><td><strong>Picket</strong></td><td>A form of demonstration or protest by which people block the entrance to a shop, factory, or office.</td></tr>
-            <tr><td><strong>Purna Swaraj</strong></td><td>Complete independence, formally demanded at the Lahore session of Congress in 1929.</td></tr>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Criteria</th>
+                    <th style="width: 40%;">Non-Cooperation Movement (1920–1922)</th>
+                    <th style="width: 40%;">Civil Disobedience Movement (1930–1934)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Core Objective</strong></td>
+                    <td>Attainment of <em>Swaraj</em> and redressing the Khilafat and Punjab wrongs.</td>
+                    <td>Attainment of <em>Purna Swaraj</em> (Complete Independence).</td>
+                </tr>
+                <tr>
+                    <td><strong>Fundamental Method</strong></td>
+                    <td>Refusal to cooperate with the British administration (negative resistance).</td>
+                    <td>Active, open violation and defiance of unjust British colonial laws (positive defiance).</td>
+                </tr>
+                <tr>
+                    <td><strong>Nature of Activities</strong></td>
+                    <td>Boycott of schools, colleges, law courts, foreign cloth, titles, and legislative councils.</td>
+                    <td>Breaking Salt Laws, non-payment of land revenue, non-payment of chaukidari taxes, defying forest laws.</td>
+                </tr>
+                <tr>
+                    <td><strong>Muslim Participation</strong></td>
+                    <td>Very high and passionate due to the direct integration of the Khilafat issue.</td>
+                    <td>Noticeably lower and lukewarm due to growing communal estrangement and post-Khilafat alienation.</td>
+                </tr>
+                <tr>
+                    <td><strong>Women's Participation</strong></td>
+                    <td>Limited largely to giving up foreign cloth and occasional spinning.</td>
+                    <td>Massive, unprecedented participation: manufacturing salt, picketing shops, courting arrest, facing lathi charges.</td>
+                </tr>
+                <tr>
+                    <td><strong>Outcome / Ending</strong></td>
+                    <td>Abruptly called off by Gandhi in Feb 1922 due to the violent Chauri Chaura incident.</td>
+                    <td>Suspended temporarily by the Gandhi-Irwin Pact (1931), relaunched in 1932, and gradually waned by 1934.</td>
+                </tr>
+            </tbody>
         </table>
-    
-        <!-- ============================= -->
-        <h2>Important Previous Year Questions (PYQs)</h2>
-    
-        <div class="blue-box">
-            <span class="box-label">Q &amp; A (1 Mark)</span>
-            <strong>Q1. Why did Mahatma Gandhi organize Satyagraha in Kheda district of Gujarat in 1917?</strong><br>
-            <strong>Ans:</strong> To support the peasants who were affected by crop failure and a plague epidemic and were demanding that revenue collection be relaxed.
-        </div>
-    
-        <div class="blue-box">
-            <span class="box-label">Q &amp; A (3 Marks)</span>
-            <strong>Q2. How did the First World War help in the growth of the National Movement in India?</strong><br>
-            <strong>Ans:</strong>
-            <ul>
-                <li>The war created a new economic and political situation leading to huge increases in defence expenditure.</li>
-                <li>Taxes were increased, customs duties raised, and income tax introduced, causing extreme hardship.</li>
-                <li>Forced recruitment of villagers into the army caused widespread anger, fueling the nationalist movement.</li>
-            </ul>
-        </div>
-    
-        <div class="blue-box">
-            <span class="box-label">Q &amp; A (5 Marks)</span>
-            <strong>Q3. Describe the main features of the 'Salt March'. Why did Gandhi choose Salt as the symbol?</strong><br>
-            <strong>Ans:</strong> Gandhi chose salt because it was an essential food item consumed by both the rich and the poor, making the salt tax a symbol of the most oppressive face of British rule.<br><br>
-            <strong>Features of the March:</strong><br>
-            1. Gandhi sent an ultimatum to Viceroy Irwin with 11 demands; upon refusal, the march began.<br>
-            2. He marched 240 miles from Sabarmati Ashram to Dandi with 78 trusted volunteers.<br>
-            3. On 6 April 1930, he reached Dandi and ceremonially violated the law by boiling seawater to manufacture salt.<br>
-            4. This act marked the beginning of the Civil Disobedience Movement across the country.
+
+        <h3>3.7 Spread of the Movement and Government Repression</h3>
+        <p>Following Gandhi’s defiance at Dandi, the movement erupted across every province:</p>
+        <ul>
+            <li><strong>Defiance of Laws:</strong> Thousands broke the salt law across India, manufacturing illegal salt in front of government depots. Foreign cloth was boycotted, and liquor shops were picketed. Peasants refused to pay land revenue and <em>chaukidari</em> taxes. Village headmen and officials resigned. In tribal belts of Central India and the Deccan, people violated forest laws by driving cattle into Reserved Forests.</li>
+            <li><strong>Brutal Crackdown:</strong> Frightened by the magnitude of the upsurge, the colonial regime began arresting Congress leaders one by one, leading to violent confrontations:
+                <ul>
+                    <li>In <strong>Peshawar (April 1930)</strong>, when <strong>Khan Abdul Ghaffar Khan</strong> (revered as the 'Frontier Gandhi' and leader of the Khudai Khidmatgars) was arrested, angry crowds demonstrated in the streets, facing armored cars and police firing without flinching; many were killed.</li>
+                    <li>In <strong>Sholapur (May 1930)</strong>, following Mahatma Gandhi’s arrest, textile workers attacked police stations, municipal offices, courthouses, and railway stations—all physical embodiments of British colonial authority.</li>
+                    <li>The British unleashed brutal retaliation: peaceful satyagrahis were battered with lathis, women and children were mercilessly beaten, and approximately <strong>100,000 citizens were imprisoned</strong>.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <!-- VISUAL REFERENCE 8: POLICE CRACKDOWN ON SATYAGRAHIS -->
+        <div class="visual-reference-card">
+            <div class="visual-header">
+                <span class="visual-tag">Visual Reference • NCERT Fig. 8</span>
+                <span class="visual-title">Colonial Police Crackdown on Satyagrahis (1930)</span>
+            </div>
+            <div class="visual-img-container">
+                <img src="Images/fig8_police_crackdown.png" alt="Police cracked down on satyagrahis, 1930. Demonstrators faced brutal lathi charges" class="chapter-figure" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="visual-fallback-box" style="display:none;">
+                    <span>📷 Visual Placement: [Images/fig8_police_crackdown.png]</span>
+                </div>
+            </div>
+            <div class="visual-spec-box">
+                <strong>Target Image Description &amp; Composition Details:</strong>
+                Archival photograph of a dramatic confrontation during the 1930 Salt Satyagraha. British and colonial police officers armed with long wooden lathis charging into rows of peaceful, unarmed Indian demonstrators sitting in non-violent protest outside a salt depot. Dust fills the air as peaceful satyagrahis raise arms to protect themselves without fighting back. Vintage newsprint texture, high historic tension.
+                <div class="prompt-relevance">
+                    <strong>CBSE Exam Relevance:</strong> Illustrates the extreme state violence faced by satyagrahis during the Civil Disobedience Movement.
+                </div>
+            </div>
         </div>
 
-        <!-- ============================= -->
-        <h2>Common Mistakes to Avoid in Board Exams</h2>
-    
-        <div class="yellow-box">
-            <span class="box-label">Exam Tips</span>
+        <!-- SPECIAL SECTION: REVOLUTIONARY STRUGGLE / HSRA -->
+        <div class="purple-box">
+            <span class="box-label">NCERT Box 1 Focus</span>
+            <strong>The Revolutionary Path: Bhagat Singh and the HSRA:</strong><br>
+            Many young patriots believed that colonial tyranny could never be eradicated through non-violence alone.
+            <ul>
+                <li><strong>Foundation of HSRA:</strong> In <strong>1928</strong>, the <strong>Hindustan Socialist Republican Army (HSRA)</strong> was founded at Ferozeshah Kotla in Delhi by revolutionaries including <strong>Bhagat Singh, Jatin Das, and Ajoy Ghosh</strong>.</li>
+                <li><strong>Assembly Bombing (April 1929):</strong> In April 1929, <strong>Bhagat Singh and Batukeshwar Dutt</strong> hurled two non-lethal smoke bombs into the Central Legislative Assembly in Delhi to protest against the passage of the Trade Disputes Bill and Public Safety Bill. Their motto: <em>"To make the deaf hear."</em> They did not flee; they courted arrest while scattering leaflets shouting <strong>"Inquilab Zindabad!"</strong> (Long Live the Revolution!).</li>
+                <li><strong>Bhagat Singh's Philosophy:</strong> At age 23, Bhagat Singh was tried and executed by the colonial government on 23 March 1931 along with Rajguru and Sukhdev. In court, he articulated that revolution did not mean a "cult of the bomb and pistol," but the total restructuring of society to end the exploitation of humans: <em>"Revolution is the inalienable right of mankind. Freedom is the imprescriptible birthright of all. The labourer is the real sustainer of society... To the altar of this revolution we have brought our youth as incense... Inquilab Zindabad!"</em></li>
+            </ul>
+        </div>
+
+        <h3>3.8 The Gandhi-Irwin Pact and the Second Round Table Conference</h3>
+        <p>Faced with widespread civil disobedience, Lord Irwin sought negotiations:</p>
+        <ul>
+            <li><strong>The Gandhi-Irwin Pact (5 March 1931):</strong> Under this agreement:
+                1) Gandhiji agreed to suspend the Civil Disobedience Movement.
+                2) Gandhiji consented to participate in the <strong>Second Round Table Conference</strong> in London (the Congress had boycotted the first).
+                3) The British government agreed to release all non-violent political prisoners and permit the peaceful manufacture of salt for personal consumption along coastal areas.</li>
+            <li><strong>Failure in London (December 1931):</strong> Gandhi travelled to London in December 1931. The conference deadlocked over the British government's insistence on creating <strong>separate electorates</strong> for religious minorities and Depressed Classes. The British refused constitutional concessions, and Gandhi returned to India bitterly disappointed.</li>
+            <li><strong>Relaunch and Waning:</strong> Upon his return, Gandhi discovered that the colonial administration had unleashed a brutal new wave of suppression. <strong>Jawaharlal Nehru</strong> and <strong>Khan Abdul Ghaffar Khan</strong> were both in prison, the Congress had been declared illegal, and strict bans were imposed on gatherings and the nationalist press. Gandhi relaunched the Civil Disobedience Movement in 1932. Although it continued for over a year, it gradually lost momentum and was officially withdrawn by <strong>1934</strong>.</li>
+        </ul>
+
+        <h3>3.9 How Different Social Groups Participated in the Movement</h3>
+        <p>A core theme of the chapter is analyzing why different socio-economic groups joined the Civil Disobedience Movement, what *Swaraj* meant to them, and why their enthusiasm waned:</p>
+
+        <h4>1. Rich Peasants (Patidars of Gujarat and Jats of Uttar Pradesh)</h4>
+        <ul>
+            <li><strong>Motivations:</strong> Being large-scale producers of commercial crops, they were devastated by falling prices and the trade depression. As their cash income vanished, they found it impossible to pay the government's high land revenue demands.</li>
+            <li><strong>Role:</strong> Enthusiastically organized their communities, enforcing boycott programmes and socially ostracizing anyone who purchased foreign goods or paid taxes. For them, *Swaraj* meant a struggle against crushing land revenues.</li>
+            <li><strong>Disillusionment:</strong> Deeply disillusioned when Gandhi suspended the movement in March 1931 without securing any reduction in revenue rates. Consequently, when the movement was restarted in 1932, many rich peasants flatly refused to participate.</li>
+        </ul>
+
+        <h4>2. The Poor Peasantry</h4>
+        <ul>
+            <li><strong>Motivations:</strong> Composed of small tenant farmers cultivating rented land owned by wealthy landlords. As the Great Depression deepened, they could not earn enough cash to pay their rent to landlords.</li>
+            <li><strong>Role &amp; Friction:</strong> They demanded that all unpaid rent to landlords be remitted (the <em>"no-rent" campaigns</em>). Many joined radical socialist and communist organizations.</li>
+            <li><strong>Congress Reluctance:</strong> Fearing that supporting "no-rent" agitations would alienate wealthy landlords and rich peasants who funded the party, the Congress leadership withheld support. Hence, the relationship between poor peasants and the Congress remained uneasy.</li>
+        </ul>
+
+        <h4>3. The Business Classes and Industrialists</h4>
+        <ul>
+            <li><strong>Motivations:</strong> Having made substantial profits during World War I, Indian industrialists wished to expand their domestic businesses. They vehemently opposed colonial policies that restricted Indian commerce, demanding high tariff protection against foreign imports and a favorable <strong>rupee-sterling exchange ratio</strong> that would discourage imports.</li>
+            <li><strong>Institutional Mobilization:</strong> Formed the <strong>Indian Industrial and Commercial Congress (1920)</strong> and the <strong>Federation of Indian Chambers of Commerce and Industries (FICCI) in 1927</strong>, led by prominent industrialists like <strong>Purshottamdas Thakurdas</strong> and <strong>G.D. Birla</strong>.</li>
+            <li><strong>Role:</strong> Provided substantial financial assistance to the Congress and strictly refused to import or sell foreign commodities. For them, *Swaraj* represented an economic era free from colonial restrictions, allowing Indian enterprise to flourish unhindered.</li>
+            <li><strong>Cooling of Enthusiasm:</strong> Following the failure of the Round Table Conference, businessmen grew apprehensive about prolonged strikes, civil instability, and the growing influence of <strong>socialism</strong> among younger Congress leaders like Nehru.</li>
+        </ul>
+
+        <h4>4. The Industrial Working Class</h4>
+        <ul>
+            <li><strong>Participation:</strong> Did not participate in large numbers across India, with the exception of the <strong>Nagpur region</strong>.</li>
+            <li><strong>Reason for Distance:</strong> As the Congress leadership grew visibly closer to big business industrialists, working-class laborers stayed aloof.</li>
+            <li><strong>Selective Adoption:</strong> Some workers selectively adopted Gandhian boycotts to demand better working conditions and living wages. There was a major strike by <strong>railway workers in 1930</strong> and <strong>dockworkers in 1932</strong>. In 1930, thousands of workers in the <strong>Chotanagpur tin mines</strong> wore Gandhi caps and held rallies. However, the Congress was reluctant to integrate labor demands into its program to avoid alienating factory owners.</li>
+        </ul>
+
+        <h4>5. The Role of Women</h4>
+        <ul>
+            <li><strong>Massive Mobilization:</strong> One of the most remarkable features of Civil Disobedience was the large-scale participation of women. During Gandhi's Salt March, thousands of women came out of purdah to listen to his speeches.</li>
+            <li><strong>Active Roles:</strong> They participated in protest marches, manufactured salt, and courageously picketed foreign cloth emporiums and liquor stores. Thousands went to prison. In urban centers, they came from high-caste families; in rural areas, they belonged to prosperous peasant households. They viewed national service as a sacred religious duty.</li>
+            <li><strong>Institutional Limitations:</strong> However, this public role did not immediately translate into gender equality. Gandhiji held the traditional view that a woman’s primary duty was domestic care, cooking, and being a good mother. For decades, the Congress remained reluctant to grant women decision-making authority within the party hierarchy, preferring their presence to remain largely symbolic.</li>
+        </ul>
+
+        <!-- VISUAL REFERENCE 9: WOMEN IN NATIONALIST PROCESSIONS -->
+        <div class="visual-reference-card">
+            <div class="visual-header">
+                <span class="visual-tag">Visual Reference • NCERT Fig. 9</span>
+                <span class="visual-title">Women Participating in Nationalist Processions (1930)</span>
+            </div>
+            <div class="visual-img-container">
+                <img src="Images/fig9_women_procession.png" alt="Women join nationalist processions. During the national movement, many women moved out of their homes on to a public arena" class="chapter-figure" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="visual-fallback-box" style="display:none;">
+                    <span>📷 Visual Placement: [Images/fig9_women_procession.png]</span>
+                </div>
+            </div>
+            <div class="visual-spec-box">
+                <strong>Target Image Description &amp; Composition Details:</strong>
+                Archival photograph of a large gathering of Indian women marching in a public nationalist procession through a city avenue in 1930. Dressed in simple cotton khadi sarees with heads covered, young women alongside elderly mothers carrying small children in their arms march with dignity and determination, holding tricolour flags and placards demanding independence. Vintage authentic historical portrait.
+                <div class="prompt-relevance">
+                    <strong>CBSE Exam Relevance:</strong> Documents the revolutionary entry of Indian women into the public political arena during the Civil Disobedience Movement.
+                </div>
+            </div>
+        </div>
+
+        <!-- VISUAL REFERENCE 10: GANDHI, NEHRU & AZAD AT SEVAGRAM -->
+        <div class="visual-reference-card">
+            <div class="visual-header">
+                <span class="visual-tag">Visual Reference • NCERT Fig. 10</span>
+                <span class="visual-title">Mahatma Gandhi, Jawaharlal Nehru and Maulana Azad at Sevagram (1935)</span>
+            </div>
+            <div class="visual-img-container">
+                <img src="Images/fig10_sevagram_leaders.png" alt="Mahatma Gandhi, Jawaharlal Nehru and Maulana Azad at Sevagram Ashram, Wardha, 1935" class="chapter-figure" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="visual-fallback-box" style="display:none;">
+                    <span>📷 Visual Placement: [Images/fig10_sevagram_leaders.png]</span>
+                </div>
+            </div>
+            <div class="visual-spec-box">
+                <strong>Target Image Description &amp; Composition Details:</strong>
+                An authentic candid historical photograph taken at Sevagram Ashram in Wardha, 1935. Mahatma Gandhi walking in conversation between Jawaharlal Nehru and Maulana Abul Kalam Azad. The rustic backdrop of ashram huts, trees, and mud walls highlights the simplicity of the leaders coordinating national policy, natural light, archival black and white photograph.
+                <div class="prompt-relevance">
+                    <strong>CBSE Exam Relevance:</strong> Visualizes the secular leadership triumvirate that steered the Congress during the inter-war period.
+                </div>
+            </div>
+        </div>
+
+        <h3>3.10 The Limits of Civil Disobedience</h3>
+        <p>Not all social communities felt included in the movement or identified with the abstract notion of Swaraj. Two groups in particular remained on the margins:</p>
+
+        <h4>1. The Dalits (Depressed Classes) and the Poona Pact</h4>
+        <ul>
+            <li><strong>Neglect by Congress:</strong> For decades, the Congress leadership had avoided raising the issue of the <em>"untouchables"</em> (who from the 1930s began identifying as <strong>Dalit</strong>, meaning 'oppressed'), fearing they would alienate conservative high-caste Hindus known as <strong>Sanatanis</strong>.</li>
+            <li><strong>Gandhiji's Efforts:</strong> Gandhi insisted that *Swaraj* would not arrive for a century if untouchability was not eradicated. He termed the untouchables <strong>Harijan</strong> (Children of God), organized satyagrahas for their right to enter temples and access public wells, tanks, and schools, and personally cleaned latrines to dignify the work of sweepers (<em>bhangis</em>).</li>
+            <li><strong>Dr. B.R. Ambedkar and Separate Electorates:</strong> Dalit leaders sought political emancipation. <strong>Dr. B.R. Ambedkar</strong> organized the Dalits into the <strong>Depressed Classes Association in 1930</strong>. At the Second Round Table Conference, Ambedkar clashed bitterly with Gandhi by demanding <strong>separate electorates for Dalits</strong>.</li>
+            <li><strong>The Poona Pact (September 1932):</strong> When the British Prime Minister Ramsay MacDonald conceded Ambedkar’s demand via the Communal Award, Gandhi began a <strong>fast unto death</strong> at Yerwada Central Jail in Pune. Gandhi argued that separate electorates would permanently fracture Hindu society and freeze caste divisions. Realizing the danger to Gandhi's life, Ambedkar signed the <strong>Poona Pact in September 1932</strong>:
+                <ul>
+                    <li>The Depressed Classes (later termed Scheduled Castes) surrendered the demand for separate electorates.</li>
+                    <li>In return, they were given <strong>reserved seats in provincial and central legislative councils</strong>, but they were to be voted on by the <strong>general electorate</strong>.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h4>2. Muslim Alienation and Communal Apprehensions</h4>
+        <ul>
+            <li><strong>Post-Khilafat Divide:</strong> After the decline of the Khilafat movement, large sections of Indian Muslims felt alienated from the Congress. From the mid-1920s onward, the Congress became visibly associated with openly Hindu nationalist bodies like the <strong>Hindu Mahasabha</strong>.</li>
+            <li><strong>Communal Friction:</strong> As mutual suspicion widened, each community staged provocative religious processions with militant fervor, leading to violent communal riots in major cities throughout the late 1920s.</li>
+            <li><strong>Failure of Negotiations (1927–1928):</strong> Efforts were made to forge an alliance between Congress and the Muslim League. <strong>Muhammad Ali Jinnah</strong>, representing the League, was willing to give up the demand for separate electorates if Muslims were guaranteed reserved seats in the Central Assembly and representation proportional to their population in the Muslim-majority provinces of <strong>Bengal and Punjab</strong>. However, all compromise was torpedoed at the <strong>All Parties Conference in 1928</strong> when <strong>M.R. Jayakar</strong> of the Hindu Mahasabha fiercely opposed concessions.</li>
+            <li><strong>Atmosphere of Distrust:</strong> Consequently, when Civil Disobedience commenced in 1930, large numbers of Muslims stayed away, fearing that their religious culture, identity, and political voice would be submerged under an overwhelming Hindu numerical majority.</li>
+        </ul>
+
+        <div class="green-box">
+            <span class="box-label">NCERT Source D</span>
+            <strong>Sir Muhammad Iqbal on Separate Electorates (1930):</strong><br>
+            In his presidential address to the Muslim League in 1930, the philosopher-poet <strong>Sir Muhammad Iqbal</strong> stated:<br>
+            <em>"The units of Indian society are not territorial as in European countries... The principle of European democracy cannot be applied to India without recognizing the fact of communal groups. The Muslim demand for the creation of a Muslim India within India is, therefore, perfectly justified... The Hindu thinks that separate electorates are contrary to the spirit of true nationalism... Such a state of things, however, does not exist. India is a land of racial and religious variety."</em>
+        </div>
+
+        <!-- ========================================== -->
+        <h2>4. The Sense of Collective Belonging</h2>
+        <!-- ========================================== -->
+
+        <p>Nationalism spreads when people begin to perceive themselves as parts of a shared nation, discovering a common bond that binds them together. Beyond political campaigns, a rich variety of cultural mechanisms captured the national imagination.</p>
+
+        <h3>4.1 The Image of Bharat Mata</h3>
+        <p>As in Europe with allegories like Germania and Marianne, the identity of India became visually embodied in the personification of <strong>Bharat Mata</strong> (Mother India):</p>
+        <ul>
+            <li><strong>Origin:</strong> The image was first conceived in the 1870s by <strong>Bankim Chandra Chattopadhyay</strong>, who wrote <strong>'Vande Mataram'</strong> as a devotional hymn to the motherland. It was subsequently integrated into his famous novel <em>Anandamath</em> and widely sung during the 1905 Swadeshi movement in Bengal.</li>
+            <li><strong>Abanindranath Tagore's Masterpiece (1905):</strong> Deeply moved by the Swadeshi movement, <strong>Abanindranath Tagore</strong> painted his iconic portrait of Bharat Mata:
+                <ul>
+                    <li>She was portrayed as an <strong>ascetic, serene, composed, divine, and spiritual figure</strong>.</li>
+                    <li>She has four hands, dispensing the four vital boons: <strong>learning (sacred book), food (sheaves of paddy), and clothing (white cloth)</strong>, while holding a <em>japa mala</em> (rosary) in her fourth hand.</li>
+                    <li>Tagore sought to forge an authentic, indigenous Indian aesthetic distinct from Western academic realism.</li>
+                </ul>
+            </li>
+            <li><strong>Militant and Authoritative Depictions:</strong> In later decades, popular calendar prints represented Bharat Mata in contrasting, authoritative forms: holding a <em>trishul</em> (trident), standing proudly beside a roaring <strong>lion</strong> and a royal <strong>elephant</strong>—symbols of sovereign power and martial authority.</li>
+            <li>Devotion to the motherland’s image came to be regarded as the ultimate testament of patriotic nationalism.</li>
+        </ul>
+
+        <!-- VISUAL REFERENCE 11: TILAK AND RELIGIOUS UNITY -->
+        <div class="visual-reference-card">
+            <div class="visual-header">
+                <span class="visual-tag">Visual Reference • NCERT Fig. 11</span>
+                <span class="visual-title">Bal Gangadhar Tilak Framed by Symbols of Unity (Early 20th Century Print)</span>
+            </div>
+            <div class="visual-img-container">
+                <img src="Images/fig11_tilak_unity.png" alt="Bal Gangadhar Tilak, an early-twentieth-century print. Notice how Tilak is surrounded by symbols of unity" class="chapter-figure" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="visual-fallback-box" style="display:none;">
+                    <span>📷 Visual Placement: [Images/fig11_tilak_unity.png]</span>
+                </div>
+            </div>
+            <div class="visual-spec-box">
+                <strong>Target Image Description &amp; Composition Details:</strong>
+                A vintage early 20th-century chromolithograph print of nationalist leader Bal Gangadhar Tilak seated centrally in traditional Maharashtrian attire with a red turban. Ornate arches framing the central figure depict sacred architectural symbols of different religious faiths: a Hindu temple, a Christian church, and an Islamic mosque, visually emphasizing national solidarity across faiths.
+                <div class="prompt-relevance">
+                    <strong>CBSE Exam Relevance:</strong> Demonstrates early visual attempts to construct interfaith national unity in popular patriotic culture.
+                </div>
+            </div>
+        </div>
+
+        <!-- VISUAL REFERENCE 12: BHARAT MATA BY ABANINDRANATH TAGORE -->
+        <div class="visual-reference-card">
+            <div class="visual-header">
+                <span class="visual-tag">Visual Reference • NCERT Fig. 12</span>
+                <span class="visual-title">Bharat Mata Painted by Abanindranath Tagore (1905)</span>
+            </div>
+            <div class="visual-img-container">
+                <img src="Images/fig12_bharat_mata_tagore.png" alt="Bharat Mata, Abanindranath Tagore, 1905. Ascetic figure dispensing learning, food and clothing" class="chapter-figure" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="visual-fallback-box" style="display:none;">
+                    <span>📷 Visual Placement: [Images/fig12_bharat_mata_tagore.png]</span>
+                </div>
+            </div>
+            <div class="visual-spec-box">
+                <strong>Target Image Description &amp; Composition Details:</strong>
+                The classic Bengal School wash painting by Abanindranath Tagore (1905). Bharat Mata portrayed as an ascetic, tranquil young Indian woman draped in flowing saffron-colored robes with a glowing aura around her head. In her four hands she holds the four gifts of civilization: sheaves of ripe green paddy (food), a white manuscript (learning), white cloth (clothing), and a beaded mala (spiritual devotion). Muted spiritual watercolor palette.
+                <div class="prompt-relevance">
+                    <strong>CBSE Exam Relevance:</strong> The foundational visual allegory of India, central to questions on cultural nationalism.
+                </div>
+            </div>
+        </div>
+
+        <!-- VISUAL REFERENCE 13: NEHRU WITH BHARAT MATA -->
+        <div class="visual-reference-card">
+            <div class="visual-header">
+                <span class="visual-tag">Visual Reference • NCERT Fig. 13</span>
+                <span class="visual-title">Jawaharlal Nehru Holding Bharat Mata and the Map of India</span>
+            </div>
+            <div class="visual-img-container">
+                <img src="Images/fig13_nehru_bharat_mata.png" alt="Jawaharlal Nehru, a popular print holding the image of Bharat Mata and the map of India close to his heart" class="chapter-figure" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="visual-fallback-box" style="display:none;">
+                    <span>📷 Visual Placement: [Images/fig13_nehru_bharat_mata.png]</span>
+                </div>
+            </div>
+            <div class="visual-spec-box">
+                <strong>Target Image Description &amp; Composition Details:</strong>
+                A vintage mid-century popular chromolithograph print showing Jawaharlal Nehru in a dark sherwani and white Gandhi cap, holding an illustrated portrait of Bharat Mata and the map of undivided India close to his heart. Vibrant patriotic colors, ornate floral border, symbolism of devotion and willingness to sacrifice one's life for the motherland.
+                <div class="prompt-relevance">
+                    <strong>CBSE Exam Relevance:</strong> Represents popular prints that fused nationalist political leaders with sacred national allegories.
+                </div>
+            </div>
+        </div>
+
+        <!-- VISUAL REFERENCE 14A: BHARAT MATA WITH TRISHUL & LION -->
+        <div class="visual-reference-card">
+            <div class="visual-header">
+                <span class="visual-tag">Visual Reference • NCERT Fig. 14a</span>
+                <span class="visual-title">Bharat Mata as a Symbol of Power and Authority</span>
+            </div>
+            <div class="visual-img-container">
+                <img src="Images/fig14a_bharat_mata_power.png" alt="Bharat Mata with a trishul, standing beside a lion and an elephant — both symbols of power and authority" class="chapter-figure" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="visual-fallback-box" style="display:none;">
+                    <span>📷 Visual Placement: [Images/fig14a_bharat_mata_power.png]</span>
+                </div>
+            </div>
+            <div class="visual-spec-box">
+                <strong>Target Image Description &amp; Composition Details:</strong>
+                A bold patriotic poster of Bharat Mata portrayed as a majestic sovereign goddess standing tall, holding a trishul (trident) upright in one hand. Beside her stands a roaring Asiatic lion on one side and a caparisoned elephant on the other, both representing royal authority, power, and courage. Draped in an ornate saree, Himalayas in background, bold calendar art style.
+                <div class="prompt-relevance">
+                    <strong>CBSE Exam Relevance:</strong> Provides a sharp contrast to Tagore's ascetic portrayal, reflecting the rising militant aspect of nationalism.
+                </div>
+            </div>
+        </div>
+
+        <h3>4.2 Revival of Indian Folklore</h3>
+        <p>Nationalists recognized that collecting folklore was essential to discover true national identity and revive national self-esteem:</p>
+        <ul>
+            <li><strong>Purpose:</strong> Nationalists believed folk tales, village songs, and myths gave a truthful portrayal of traditional culture that had been corrupted and disparaged by colonial rule.</li>
+            <li><strong>Bengal:</strong> <strong>Rabindranath Tagore</strong> personally travelled to remote villages collecting folk songs, rhymes, and ballads, spearheading the folk revival movement.</li>
+            <li><strong>Madras &amp; South India:</strong> <strong>Natesa Sastri</strong> compiled and published a massive four-volume anthology of Tamil folklore titled <strong><em>The Folklore of Southern India</em></strong>. Sastri declared that folklore was the authentic <em>"national literature"</em> and the most trustworthy manifestation of people’s genuine thoughts and cultural characteristics.</li>
+        </ul>
+
+        <h3>4.3 Icons and National Flags</h3>
+        <p>Nationalist leaders increasingly recognized flags and visual icons as powerful tools to mobilize and unify the public:</p>
+        <ol>
+            <li><strong>The Swadeshi Flag (1905, Bengal):</strong>
+                <ul>
+                    <li>Designed during the anti-partition Swadeshi movement in Bengal.</li>
+                    <li>It was a <strong>tricolour consisting of red, green, and yellow</strong>.</li>
+                    <li>Featured <strong>eight lotuses</strong> representing the eight provinces of British India, and a <strong>crescent moon</strong> symbolizing Hindus and Muslims.</li>
+                </ul>
+            </li>
+            <li><strong>Gandhiji’s Swaraj Flag (1921):</strong>
+                <ul>
+                    <li>Designed by Mahatma Gandhi in 1921.</li>
+                    <li>It was a <strong>tricolour of red, green, and white</strong>.</li>
+                    <li>Featured a <strong>spinning wheel (charkha)</strong> in the center, representing the Gandhian ideal of self-reliance and dignity of labor.</li>
+                    <li>Carrying the Swaraj flag aloft during protest processions became an overt symbol of defiance against British rule.</li>
+                </ul>
+            </li>
+        </ol>
+
+        <!-- VISUAL REFERENCE: FLAGS EVOLUTION -->
+        <div class="visual-reference-card">
+            <div class="visual-header">
+                <span class="visual-tag">Visual Reference • Evolution of National Flags</span>
+                <span class="visual-title">The 1905 Swadeshi Flag vs. The 1921 Gandhian Swaraj Flag</span>
+            </div>
+            <div class="visual-img-container">
+                <img src="Images/national_flags_evolution.png" alt="Evolution of Indian National Flag from 1905 Swadeshi tricolour to 1921 Swaraj flag with spinning wheel" class="chapter-figure" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="visual-fallback-box" style="display:none;">
+                    <span>📷 Visual Placement: [Images/national_flags_evolution.png]</span>
+                </div>
+            </div>
+            <div class="visual-spec-box">
+                <strong>Target Image Description &amp; Composition Details:</strong>
+                A clean educational graphic displaying two historical flags side by side. On the left: The 1905 Swadeshi Flag (three horizontal stripes: top green with eight white lotuses, middle yellow with 'Vande Mataram' in Devanagari script, bottom red with a white sun and crescent moon). On the right: Gandhiji's 1921 Swaraj Flag (three horizontal stripes: red at bottom for Hindus, green for Muslims, white at top for other minorities, with a dark blue charkha spinning wheel spanning the center). Clear labels, crisp vector style.
+                <div class="prompt-relevance">
+                    <strong>CBSE Exam Relevance:</strong> Very frequently asked in CBSE 3-mark questions regarding the symbolism of nationalist flags.
+                </div>
+            </div>
+        </div>
+
+        <h3>4.4 Reinterpretation of History</h3>
+        <p>Another major pillar of cultural nationalism was rewriting Indian history from an anti-colonial perspective:</p>
+        <ul>
+            <li><strong>Countering British Stereotypes:</strong> British colonial historians portrayed Indians as primitive, superstitious, backward, and inherently incapable of self-governance.</li>
+            <li><strong>Reclaiming the Golden Age:</strong> In response, Indian nationalist scholars looked into ancient Indian history to highlight great achievements in mathematics, astronomy, architecture, metallurgy, sculpture, literature, philosophy, law, and international maritime trade.</li>
+            <li><strong>Narrative of Decline:</strong> Nationalist historians argued that this glorious ancient civilization had fallen into decline due to foreign invasions and subsequent British colonial subjugation. They called upon citizens to take pride in their past and struggle to overthrow foreign rule.</li>
+            <li><strong>Communal Limitation:</strong> However, these efforts to forge unity brought fresh complications. When the past being glorified was predominantly Hindu (drawn from ancient Vedic iconography), people of other religious communities (Muslims, Christians, Sikhs) felt marginalized and alienated from the national narrative.</li>
+        </ul>
+
+        <div class="green-box">
+            <span class="box-label">NCERT Source E</span>
+            <strong>Tarinicharan Chattopadhyay on Reinterpreting History (1858):</strong><br>
+            <em>"In earlier times, foreign travellers in India marvelled at the courage, truthfulness and modesty of the people of the Arya vamsa; now they remark mainly on the absence of those qualities. In those days Hindus would set out on conquest and hoist their flags in Tartar, China and other countries; now a few soldiers from a tiny island far away are lording it over the land of India."</em>
+        </div>
+
+        <!-- ========================================== -->
+        <h2>5. Special Feature: The Quit India Movement (1942)</h2>
+        <!-- ========================================== -->
+
+        <p>A vital section included in the revised CBSE syllabus covering the ultimate mass movement led by Mahatma Gandhi:</p>
+
+        <div class="orange-box">
+            <span class="box-label">Board Core Topic</span>
+            <strong>The Quit India Movement (August Kranti 1942):</strong>
+            <ul>
+                <li><strong>Causes:</strong> The failure of the <strong>Cripps Mission (March 1942)</strong> to offer any meaningful transfer of power, coupled with wartime hardships (food inflation, war taxes) and the immediate threat of Japanese invasion during World War II, sparked immense anger.</li>
+                <li><strong>The Wardha Resolution:</strong> The Congress Working Committee met at <strong>Wardha on 14 July 1942</strong> and passed the historic 'Quit India' resolution, demanding the immediate withdrawal of British rule.</li>
+                <li><strong>The Bombay Session (8 August 1942):</strong> The All India Congress Committee (AICC) met at Gowalia Tank Maidan in Bombay on <strong>8 August 1942</strong> to formally ratify the Quit India resolution.</li>
+                <li><strong>Gandhiji's Mantra:</strong> It was on this historic night that Mahatma Gandhi delivered his legendary speech, giving the nation the clarion call:
+                    <div style="font-size: 1.25rem; font-weight: bold; text-align: center; color: var(--pink-border); margin: 12px 0;">"DO OR DIE" (Karo ya Maro)</div>
+                    <em>"We shall either free India or die in the attempt; we shall not live to see the perpetuation of our slavery."</em>
+                </li>
+                <li><strong>Mass Uprising:</strong> In the early hours of 9 August 1942, British authorities arrested every major Congress leader (Gandhi, Nehru, Patel, Azad). Deprived of central leadership, the movement spontaneously transformed into a fierce, decentralized mass uprising:
+                    <ul>
+                        <li>Government installations, communications, police stations, and railway tracks were attacked by ordinary students, workers, and peasants. Parallel governments (<em>Prati Sarkar</em>) were set up in Satara, Balia, and Midnapore.</li>
+                        <li><strong>Underground Leaders:</strong> Leaders like <strong>Jayprakash Narayan, Ram Manohar Lohia, and Aruna Asaf Ali</strong> (who bravely hoisted the national flag at Gowalia Tank Maidan) ran an underground resistance network.</li>
+                        <li><strong>Women Martyrs:</strong> Remarkable women played heroic roles: 73-year-old <strong>Matangini Hazra</strong> in Bengal (shot dead by police while carrying the national flag), 17-year-old <strong>Kanaklata Barua</strong> in Assam (martyred while leading an unarmed procession to hoist the flag on Gohpur police station), and <strong>Rama Devi</strong> in Odisha.</li>
+                    </ul>
+                </li>
+                <li><strong>Repression:</strong> The British deployed brutal military force, including machine-gun fire from airplanes, mass floggings, and imprisoning over 90,000 people. It took the colonial administration over a year to suppress the uprising.</li>
+            </ul>
+        </div>
+
+        <!-- VISUAL REFERENCE 14B: QUIT INDIA WOMEN'S PROCESSION -->
+        <div class="visual-reference-card">
+            <div class="visual-header">
+                <span class="visual-tag">Visual Reference • NCERT Fig. 14b</span>
+                <span class="visual-title">Women's Procession in Bombay during the Quit India Movement (August 1942)</span>
+            </div>
+            <div class="visual-img-container">
+                <img src="Images/fig14b_quit_india_women.png" alt="Women's procession in Bombay during the Quit India Movement, August 1942" class="chapter-figure" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="visual-fallback-box" style="display:none;">
+                    <span>📷 Visual Placement: [Images/fig14b_quit_india_women.png]</span>
+                </div>
+            </div>
+            <div class="visual-spec-box">
+                <strong>Target Image Description &amp; Composition Details:</strong>
+                A dramatic archival street scene in Bombay during August 1942. A dense procession of thousands of women marching through pouring monsoon rain, holding high the Indian tricolour flag in direct defiance of British emergency orders and police barricades. Wet city streets reflecting tram lines, crowds of determined women shouting 'Quit India', black and white photojournalism capturing intensity and courage.
+                <div class="prompt-relevance">
+                    <strong>CBSE Exam Relevance:</strong> Documents the fearless leadership of Indian women during the August Kranti of 1942.
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <h2>Chapter Conclusion</h2>
+        <!-- ========================================== -->
+
+        <div class="pink-box">
+            <span class="box-label">Conclusion</span>
+            <p>A growing anger against colonial exploitation brought together disparate groups and classes of Indian society into a shared struggle for national freedom during the first half of the twentieth century. Under the leadership of Mahatma Gandhi, the Indian National Congress sought to channel these grievances into disciplined, non-violent mass campaigns.</p>
+            <p>However, because diverse groups joined with different aspirations, <em>Swaraj</em> carried different meanings: to the peasant it meant relief from rent and taxes; to the tribal it meant forest rights; to the industrialist it meant protection from British competition; to the worker it meant fair wages. The Congress constantly worked to reconcile these contradictions, which explains why periods of intense national solidarity were followed by phases of internal tension. Ultimately, what emerged was a vibrant nation with diverse voices united in demanding complete liberation from colonial rule.</p>
+        </div>
+
+        <!-- ========================================== -->
+        <h2>Mandatory CBSE Class 10 Map Work</h2>
+        <!-- ========================================== -->
+
+        <p>In the CBSE Class 10 Board Examination, a compulsory <strong>2-mark map question</strong> is asked from this chapter. Students must be able to locate and label the following centers:</p>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Category</th>
+                    <th style="width: 25%;">Place &amp; State</th>
+                    <th>Historical Event Associated</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="4"><strong>1. Indian National Congress Sessions</strong></td>
+                    <td><strong>Calcutta</strong> (West Bengal)</td>
+                    <td><strong>September 1920:</strong> Non-Cooperation resolution proposed in support of Khilafat and Swaraj.</td>
+                </tr>
+                <tr>
+                    <td><strong>Nagpur</strong> (Maharashtra)</td>
+                    <td><strong>December 1920:</strong> Non-Cooperation programme formally ratified and adopted.</td>
+                </tr>
+                <tr>
+                    <td><strong>Madras</strong> (Tamil Nadu)</td>
+                    <td><strong>1927:</strong> Congress session decided to boycott the Simon Commission.</td>
+                </tr>
+                <tr>
+                    <td><strong>Lahore</strong> (Now in Pakistan)</td>
+                    <td><strong>December 1929:</strong> <em>Purna Swaraj</em> (Complete Independence) resolution passed under Nehru.</td>
+                </tr>
+                <tr>
+                    <td rowspan="6"><strong>2. Important Centers of the National Movement</strong></td>
+                    <td><strong>Champaran</strong> (Bihar)</td>
+                    <td>Movement of Indigo Planters (Gandhiji's first Satyagraha in India, 1917).</td>
+                </tr>
+                <tr>
+                    <td><strong>Kheda</strong> (Gujarat)</td>
+                    <td>Peasant Satyagraha for revenue remission due to crop failure and plague (1917).</td>
+                </tr>
+                <tr>
+                    <td><strong>Ahmedabad</strong> (Gujarat)</td>
+                    <td>Cotton Mill Workers' Satyagraha for wage hike (1918).</td>
+                </tr>
+                <tr>
+                    <td><strong>Amritsar</strong> (Punjab)</td>
+                    <td>Jallianwala Bagh Massacre (13 April 1919).</td>
+                </tr>
+                <tr>
+                    <td><strong>Chauri Chaura</strong> (Uttar Pradesh)</td>
+                    <td>Calling off of the Non-Cooperation Movement due to police station burning (1922).</td>
+                </tr>
+                <tr>
+                    <td><strong>Dandi</strong> (Gujarat)</td>
+                    <td>Civil Disobedience Movement launched by breaking the Salt Law (6 April 1930).</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ========================================== -->
+        <h2>Key Terms and Glossary (NCERT Definitions)</h2>
+        <!-- ========================================== -->
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Term</th>
+                    <th>Exact NCERT Definition &amp; Context</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Satyagraha</strong></td>
+                    <td>A novel method of mass agitation based on truth and non-violence, emphasizing the power of truth and appealing to the conscience of the oppressor without using physical force.</td>
+                </tr>
+                <tr>
+                    <td><strong>Forced Recruitment</strong></td>
+                    <td>A process by which the colonial British state forced rural villagers to join the imperial army during the First World War.</td>
+                </tr>
+                <tr>
+                    <td><strong>Rowlatt Act</strong></td>
+                    <td>An act hurriedly passed in 1919 by the Imperial Legislative Council that empowered the British government to repress political activities and detain prisoners for up to 2 years without trial.</td>
+                </tr>
+                <tr>
+                    <td><strong>Martial Law</strong></td>
+                    <td>Direct military governance imposed during civil emergencies, suspending normal civilian legal rights (e.g., General Dyer in Amritsar, April 1919).</td>
+                </tr>
+                <tr>
+                    <td><strong>Boycott</strong></td>
+                    <td>The collective refusal to deal with or associate with people, participate in activities, or buy and use commodities; used as a primary weapon of protest.</td>
+                </tr>
+                <tr>
+                    <td><strong>Picket</strong></td>
+                    <td>A form of non-violent demonstration or protest by which people block the entrance to a shop, factory, or office (e.g., picketing liquor and foreign cloth shops).</td>
+                </tr>
+                <tr>
+                    <td><strong>Begar</strong></td>
+                    <td>Labor that villagers were compelled to contribute to landlords or the colonial state without receiving any payment or compensation.</td>
+                </tr>
+                <tr>
+                    <td><strong>Talukdar</strong></td>
+                    <td>A wealthy aristocrat or large landholder in Awadh responsible for collecting revenues from villages on behalf of the British government.</td>
+                </tr>
+                <tr>
+                    <td><strong>Inland Emigration Act (1859)</strong></td>
+                    <td>Colonial legislation prohibiting tea plantation laborers in Assam from leaving tea gardens without official permission, effectively turning them into indentured prisoners.</td>
+                </tr>
+                <tr>
+                    <td><strong>Harijan</strong></td>
+                    <td>Literally meaning "Children of God"; a respectful term coined by Mahatma Gandhi to refer to Dalits (untouchables) in his campaign to eliminate caste oppression.</td>
+                </tr>
+                <tr>
+                    <td><strong>Sanatanis</strong></td>
+                    <td>Conservative, orthodox high-caste Hindus who staunchly defended traditional caste hierarchies and opposed social reform.</td>
+                </tr>
+                <tr>
+                    <td><strong>Poona Pact (1932)</strong></td>
+                    <td>An agreement signed between Mahatma Gandhi and Dr. B.R. Ambedkar providing reserved seats for Depressed Classes within the general electorate instead of separate electorates.</td>
+                </tr>
+                <tr>
+                    <td><strong>Purna Swaraj</strong></td>
+                    <td>Complete Independence; the definitive goal of the Indian freedom movement formalized at the 1929 Lahore Congress session under Jawaharlal Nehru.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ========================================== -->
+        <h2>Important Previous Year Questions (PYQs) &amp; Model Answers</h2>
+        <!-- ========================================== -->
+
+        <h3>1 Mark Questions (Objective / Short Answer)</h3>
+
+        <div class="blue-box">
+            <span class="box-label">1 Mark Q&amp;A</span>
+            <strong>Q1. Why did Mahatma Gandhi organize a Satyagraha in the Kheda district of Gujarat in 1917?</strong><br>
+            <strong>Ans:</strong> To support the peasants who had suffered crop failures and a plague epidemic, and were demanding that the collection of land revenue be relaxed.
+        </div>
+
+        <div class="blue-box">
+            <span class="box-label">1 Mark Q&amp;A</span>
+            <strong>Q2. Who wrote the book <em>Hind Swaraj</em> and in which year?</strong><br>
+            <strong>Ans:</strong> Mahatma Gandhi wrote <em>Hind Swaraj</em> in the year 1909.
+        </div>
+
+        <div class="blue-box">
+            <span class="box-label">1 Mark Q&amp;A</span>
+            <strong>Q3. Which political party in Madras decided not to boycott the council elections during the Non-Cooperation Movement?</strong><br>
+            <strong>Ans:</strong> The <strong>Justice Party</strong> (representing non-Brahmans), because they felt that council entry was their only avenue to gain political influence previously monopolized by Brahmans.
+        </div>
+
+        <div class="blue-box">
+            <span class="box-label">1 Mark Q&amp;A</span>
+            <strong>Q4. Who painted the famous portrait of Bharat Mata in 1905?</strong><br>
+            <strong>Ans:</strong> <strong>Abanindranath Tagore</strong> painted the iconic ascetic image of Bharat Mata in 1905.
+        </div>
+
+        <h3>3 Marks Questions (Analytical / Short Answer)</h3>
+
+        <div class="blue-box">
+            <span class="box-label">3 Marks Q&amp;A</span>
+            <strong>Q5. How did the First World War help create a conducive environment for the growth of the National Movement in India?</strong><br>
+            <strong>Ans:</strong>
             <ol>
-                <li><strong>Do NOT confuse Non-Cooperation with Civil Disobedience:</strong> Non-cooperation (1920) was about refusing to cooperate with the British (boycotts, resigning jobs). Civil Disobedience (1930) went a step further—it involved explicitly breaking colonial laws (like the Salt Law).</li>
-                <li><strong>Jallianwala Bagh Date:</strong> Remember the exact date, 13 April 1919 (Baisakhi day).</li>
-                <li><strong>Chauri Chaura Incident:</strong> This is the specific reason Gandhi called off the Non-Cooperation movement (Feb 1922). Do not confuse it with other violent incidents.</li>
-                <li><strong>Lahore Session 1929:</strong> This is where <em>Purna Swaraj</em> was demanded under the presidency of Jawaharlal Nehru, not Gandhi.</li>
+                <li><strong>Economic Hardship:</strong> War expenditures were financed through war loans, increased customs duties, and the introduction of income tax. Prices of essential commodities doubled between 1913 and 1918, causing intense misery.</li>
+                <li><strong>Forced Recruitment:</strong> Villagers were forced into the British armed forces to fight overseas, generating widespread anger in rural regions.</li>
+                <li><strong>Famines &amp; Epidemic:</strong> Crop failures in 1918–19 and 1920–21, alongside an influenza epidemic that killed 12–13 million people, dashed hopes of post-war relief and turned all sections of society against colonial rule.</li>
             </ol>
         </div>
-        
-    </div> <!-- End Infographic Section -->
 
-    <!-- BRANDING FOOTER -->
-    <div class="branding-footer">
-        <p class="created-by">Created by Team Vardaan ❤️</p>
-        <p class="powered-by">Powered by Vardaan Comet</p>
+        <div class="blue-box">
+            <span class="box-label">3 Marks Q&amp;A</span>
+            <strong>Q6. Why did Mahatma Gandhi decide to withdraw the Non-Cooperation Movement in February 1922?</strong><br>
+            <strong>Ans:</strong>
+            <ol>
+                <li><strong>The Chauri Chaura Violence:</strong> In February 1922, a peaceful demonstration at Chauri Chaura (Gorakhpur, UP) turned violent; an enraged mob attacked and burned a police station, killing 22 policemen.</li>
+                <li><strong>Deviation from Non-Violence:</strong> Gandhi felt the movement was turning violent in many places, which directly contradicted the fundamental principle of Satyagraha.</li>
+                <li><strong>Need for Mass Training:</strong> Gandhi concluded that the masses needed proper training in the discipline of non-violent resistance before they could successfully wage an all-India struggle against the British.</li>
+            </ol>
+        </div>
+
+        <div class="blue-box">
+            <span class="box-label">3 Marks Q&amp;A</span>
+            <strong>Q7. Describe the role of Alluri Sitaram Raju in the Gudem Hills of Andhra Pradesh.</strong><br>
+            <strong>Ans:</strong>
+            <ol>
+                <li><strong>Leadership of Forest Struggle:</strong> Raju led tribal peasants in the early 1920s against British forest laws that barred them from grazing cattle, gathering fruits, and forced them into *begar* for road construction.</li>
+                <li><strong>Revered as Divine:</strong> Claiming mystical powers (astrological accuracy, healing the sick, surviving bullets), he was hailed by followers as an incarnation of God.</li>
+                <li><strong>Synthesis of Ideas:</strong> While he praised Gandhi, promoted Khadi, and urged tribals to renounce alcohol, he asserted that India could only be freed through armed guerrilla warfare, not non-violence. He was executed in 1924.</li>
+            </ol>
+        </div>
+
+        <h3>5 Marks Questions (Long Answer / Comprehensive)</h3>
+
+        <div class="blue-box">
+            <span class="box-label">5 Marks Q&amp;A</span>
+            <strong>Q8. "The Civil Disobedience Movement saw the participation of different social classes and groups, each with their own ideals and aspirations." Elaborate with reference to rich peasants, business classes, and women.</strong><br>
+            <strong>Ans:</strong>
+            <ol>
+                <li><strong>Rich Peasants (Patidars &amp; Jats):</strong> Hit hard by the Great Depression and falling agricultural prices. Unable to pay revenue, they viewed Swaraj as a struggle against high government taxes. They organized boycotts, but withdrew when the movement was called off in 1931 without revenue reduction.</li>
+                <li><strong>Business Classes:</strong> Led by figures like G.D. Birla and Purshottamdas Thakurdas (FICCI), they wanted protection against foreign imports and a favorable rupee-sterling ratio. Swaraj meant an era free of colonial trade constraints. They financed the movement and boycotted foreign goods, though they later feared strikes and radical socialism.</li>
+                <li><strong>Women:</strong> Participated on an unprecedented scale. Thousands stepped out of their homes, joined salt manufacturing, picketed liquor and foreign cloth shops, and courted imprisonment. They saw national service as a sacred moral duty, transforming the social character of the freedom struggle.</li>
+            </ol>
+        </div>
+
+        <div class="blue-box">
+            <span class="box-label">5 Marks Q&amp;A</span>
+            <strong>Q9. How did a sense of collective belonging develop among Indians during the freedom movement? Explain any five cultural processes.</strong><br>
+            <strong>Ans:</strong>
+            <ol>
+                <li><strong>Image of Bharat Mata:</strong> First created by Bankim Chandra Chattopadhyay and famously painted by Abanindranath Tagore in 1905, portraying India as an ascetic, divine mother. Devotion to her image became a testament to one's patriotism.</li>
+                <li><strong>National Song ('Vande Mataram'):</strong> Composed in the 1870s and included in the novel <em>Anandamath</em>, it became the inspiring anthem of the freedom movement sung in rallies across India.</li>
+                <li><strong>Revival of Indian Folklore:</strong> Nationalists like Rabindranath Tagore in Bengal and Natesa Sastri (<em>The Folklore of Southern India</em>) in Madras collected folk songs and legends to restore pride in native culture uncorrupted by colonial influence.</li>
+                <li><strong>National Icons and Flags:</strong> The 1905 Swadeshi tricolour (lotuses and crescent moon) and Gandhi’s 1921 Swaraj flag (featuring the spinning wheel / charkha) became physical embodiments of national unity and defiance.</li>
+                <li><strong>Reinterpretation of History:</strong> Nationalist scholars wrote about India's glorious ancient achievements in science, mathematics, architecture, and philosophy, countering British narratives of Indians being backward and incapable of self-rule.</li>
+            </ol>
+        </div>
+
+        <!-- ========================================== -->
+        <h2>Common Mistakes to Avoid in Board Exams</h2>
+        <!-- ========================================== -->
+
+        <div class="yellow-box">
+            <span class="box-label">Exam Strategy Tips</span>
+            <ol>
+                <li><strong>Do NOT Confuse Non-Cooperation (1920) with Civil Disobedience (1930):</strong> Non-Cooperation was based on <em>refusing to cooperate</em> with the colonial government (surrendering titles, boycotting schools, courts, cloth). Civil Disobedience went a major step further by <em>actively breaking colonial laws</em> (manufacturing illegal salt, refusing land taxes, violating forest acts).</li>
+                <li><strong>Lahore Session vs. Karachi Session:</strong> Remember that <strong>Purna Swaraj</strong> was adopted at the <strong>December 1929 Lahore Session</strong> under the presidency of <strong>Jawaharlal Nehru</strong>, NOT Mahatma Gandhi.</li>
+                <li><strong>Poona Pact Clarification:</strong> Dr. B.R. Ambedkar originally demanded <em>separate electorates</em> at the Second Round Table Conference. Under the Poona Pact (1932), Ambedkar accepted <strong>reserved seats in the general electorate</strong>, NOT separate electorates.</li>
+                <li><strong>Map Work Precision:</strong> Ensure you do not confuse the locations: <strong>Champaran</strong> is in Bihar (Indigo), <strong>Kheda</strong> is in Gujarat (Peasant), and <strong>Ahmedabad</strong> is in Gujarat (Cotton Mill).</li>
+                <li><strong>Reason for Withdrawal:</strong> Always specify the exact event: Non-Cooperation was withdrawn due to the <strong>Chauri Chaura incident (Feb 1922)</strong>; Civil Disobedience was temporarily suspended due to the <strong>Gandhi-Irwin Pact (March 1931)</strong>.</li>
+            </ol>
+        </div>
+
+        <!-- BRANDING FOOTER -->
+        <div class="branding-footer">
+            <p class="created-by">Created by Team Vardaan ❤️</p>
+            <p class="powered-by">Powered by Vardaan Comet</p>
+        </div>
+
     </div>
 
-</div>
+    <!-- THEME TOGGLE SCRIPT -->
+    <script>
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark-mode');
+            const isDark = document.documentElement.classList.contains('dark-mode');
+            try {
+                localStorage.setItem('vardaan_theme', isDark ? 'dark' : 'light');
+            } catch (e) { }
+        }
 
-<script>
-    function toggleTheme() {
-        document.documentElement.classList.toggle('dark-mode');
-    }
-</script>
+        // Apply saved theme on page load
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem('vardaan_theme');
+                if (savedTheme === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                }
+            } catch (e) { }
+        })();
+    </script>
+
 </body>
+
 </html>
