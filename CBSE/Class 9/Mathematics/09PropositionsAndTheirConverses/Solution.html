@@ -14,14 +14,25 @@
 
     <!-- MathJax Configuration -->
     <script>
-        MathJax = {
+        window.MathJax = {
             tex: { 
                 inlineMath: [['$', '$'], ['\\(', '\\)']], 
                 displayMath: [['$$', '$$'], ['\\[', '\\]']], 
-                processEscapes: true 
+                processEscapes: true,
+                processEnvironments: true
             },
-            chtml: { mtextInheritFont: true, scale: 1.05 },
-            options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+            chtml: { 
+                mtextInheritFont: true, 
+                scale: 1.05 
+            },
+            options: { 
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] 
+            },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady();
+                }
+            }
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -484,10 +495,188 @@
             </div>
 
             <div class="sol-section sol-converse">
-                <div class="section-heading-inner heading-orange"><i data-lucide="refresh-cw"></i> Converse Statement:</div>
-                <p><em>"Given $\triangle ABC$, if the angle bisectors of $\angle B$ and $\angle C$ meet at incenter $I$ and extend to opposite sides $AC$ and $AB$ at $E$ and $F$ such that $IE = IF$, then $AB = AC$."</em></p>
-                <p><strong>Truth Value:</strong> <span class="truth-badge badge-true">True</span></p>
-                <p><strong>Mathematical Justification:</strong> This converse holds true. Because the angle bisector lengths are intrinsically tied to the side lengths via the angle bisector theorem ($BE = \frac{2ac}{a+c}\cos\frac{B}{2}$), symmetry dictates that if the internal segments $IE = IF$, then $\angle B = \angle C$, establishing that $\triangle ABC$ is isosceles ($AB = AC$). This is a variant of the famous <strong>Steiner-Lehmus Theorem</strong>.</p>
+                <div class="section-heading-inner heading-orange"><i data-lucide="refresh-cw"></i> Converse Statement &amp; Comprehensive Mathematical Investigation:</div>
+                <p><strong>Converse Formulation:</strong> <em>"Given $\triangle ABC$, let the angle bisectors of $\angle B$ and $\angle C$ pass through incenter $I$ and meet the opposite sides $AC$ and $AB$ at $E$ and $F$ respectively. If $IE = IF$, then $AB = AC$."</em></p>
+                <p><strong>Truth Value of Converse:</strong> <span class="truth-badge badge-false">False</span></p>
+
+                <div class="notice-box" style="background: rgba(239, 68, 68, 0.08); border-left: 4px solid #ef4444; padding: 14px 18px; border-radius: 6px; margin: 16px 0;">
+                    <strong style="color: #ef4444;"><i data-lucide="alert-triangle"></i> Important Warning &amp; Critical Distinction from Steiner–Lehmus:</strong><br>
+                    Do <strong>NOT</strong> confuse this question with the classical <strong>Steiner–Lehmus Theorem</strong>! The Steiner–Lehmus theorem states that if the <em>entire internal angle bisectors</em> are equal ($BE = CF$), then the triangle must be isosceles ($AB = AC$). That theorem is true because $BE = CF$ leads exclusively to $b = c$. However, this question concerns only the <em>extended tail segments from the incenter</em> ($IE$ and $IF$). While $BE = CF$ has only the solution $b = c$, the equation $IE = IF$ admits an entirely separate, non-isosceles family of solutions: <strong>any triangle with $\angle A = 60^\circ$</strong>! Assuming that "symmetry automatically makes the converse true" is a major mathematical fallacy.
+                </div>
+
+                <p><strong>1. Mathematical Derivation of $IE$ and $IF$ for an Arbitrary Triangle:</strong></p>
+                <p>Let the sides of $\triangle ABC$ be $a = BC, b = AC, c = AB$, and semi-perimeter $s = \frac{a+b+c}{2}$.</p>
+                <ol>
+                    <li>By the Angle Bisector Theorem on $\triangle ABC$, $BE$ bisects $\angle B$, dividing side $AC = b$ in the ratio $AE : EC = c : a$. Thus:
+                        $$AE = \frac{c}{a+c}b, \quad EC = \frac{a}{a+c}b$$
+                    </li>
+                    <li>The full length of angle bisector $BE$ is given by:
+                        $$BE = \frac{2\sqrt{ac \cdot s(s-b)}}{a+c}$$
+                    </li>
+                    <li>Now consider $\triangle ABE$. The ray $AI$ is the angle bisector of $\angle A$. By the Angle Bisector Theorem applied to $\triangle ABE$:
+                        $$\frac{BI}{IE} = \frac{AB}{AE} = \frac{c}{\frac{c}{a+c}b} = \frac{a+c}{b}$$
+                    </li>
+                    <li>Thus, the fraction of $BE$ represented by the segment $IE$ is:
+                        $$IE = \frac{b}{(a+c)+b} \cdot BE = \frac{b}{a+b+c} \cdot BE = \frac{b}{2s} \cdot BE$$
+                        Substituting the expression for $BE$:
+                        $$IE = \frac{b}{2s} \cdot \frac{2\sqrt{ac \cdot s(s-b)}}{a+c} = \frac{b\sqrt{ac(s-b)}}{(a+c)\sqrt{s}}$$
+                        Squaring both sides:
+                        $$\mathbf{IE^2 = \frac{abc}{s} \cdot \frac{b(s-b)}{(a+c)^2}}$$
+                    </li>
+                    <li>By exact symmetry, the angle bisector $CF$ of $\angle C$ is divided by incenter $I$ in the ratio $\frac{CI}{IF} = \frac{a+b}{c}$, yielding:
+                        $$IF = \frac{c}{2s} \cdot CF = \frac{c\sqrt{ab(s-c)}}{(a+b)\sqrt{s}}$$
+                        Squaring both sides:
+                        $$\mathbf{IF^2 = \frac{abc}{s} \cdot \frac{c(s-c)}{(a+b)^2}}$$
+                    </li>
+                </ol>
+
+                <p><strong>2. Complete Factorization of the Condition $IE = IF$:</strong></p>
+                <p>Equating $IE^2 = IF^2$ and cancelling the strictly positive factor $\frac{abc}{s}$:</p>
+                $$\frac{b(s-b)}{(a+c)^2} = \frac{c(s-c)}{(a+b)^2} \iff b(s-b)(a+b)^2 - c(s-c)(a+c)^2 = 0$$
+                <p>Multiplying by $2$ and substituting $2(s-b) = a - b + c$ and $2(s-c) = a + b - c$:</p>
+                $$b(a - b + c)(a+b)^2 - c(a + b - c)(a+c)^2 = 0$$
+                <p>Expanding the polynomials and factoring completely:</p>
+                $$\mathbf{(b - c) \cdot (a + b + c) \cdot (a^2 - b^2 - c^2 + bc) = 0}$$
+                <p>Since the perimeter $a + b + c > 0$ for every valid geometric triangle, this equation holds if and only if:</p>
+                $$\mathbf{b = c \quad (AB = AC, \text{ isosceles triangle})}$$
+                $$\mathbf{\text{OR}}$$
+                $$\mathbf{a^2 - b^2 - c^2 + bc = 0 \iff a^2 = b^2 + c^2 - bc}$$
+
+                <p><strong>3. Geometric Characterization: The $\angle A = 60^\circ$ Solution Family:</strong></p>
+                <p>By the Law of Cosines for side $a$:</p>
+                $$a^2 = b^2 + c^2 - 2bc \cos A$$
+                <p>Comparing this with $a^2 = b^2 + c^2 - bc$:</p>
+                $$-2bc \cos A = -bc \implies \cos A = \frac{1}{2} \implies \mathbf{\angle A = 60^\circ}$$
+
+                <p><strong>Alternative Trigonometric Proof via Law of Sines:</strong></p>
+                <p>In $\triangle AIE$ and $\triangle AIF$, since $AI$ bisects $\angle A$, $\angle IAE = \angle IAF = \frac{A}{2}$.</p>
+                <ul>
+                    <li>In $\triangle ABE$, the exterior angle at $I$ to straight line $BE$ is $\angle AIE = \angle IAB + \angle IBA = \frac{A+B}{2}$.<br>
+                    The third angle is $\angle AEI = 180^\circ - \frac{A}{2} - \frac{A+B}{2} = 180^\circ - \left(A + \frac{B}{2}\right)$.<br>
+                    Applying the Law of Sines in $\triangle AIE$:
+                    $$IE = AI \cdot \frac{\sin(A/2)}{\sin\left(180^\circ - \left(A + \frac{B}{2}\right)\right)} = AI \cdot \frac{\sin(A/2)}{\sin\left(A + \frac{B}{2}\right)}$$
+                    </li>
+                    <li>Similarly, applying the Law of Sines in $\triangle AIF$:
+                    $$IF = AI \cdot \frac{\sin(A/2)}{\sin\left(A + \frac{C}{2}\right)}$$
+                    </li>
+                    <li>Therefore:
+                    $$IE = IF \iff \sin\left(A + \frac{B}{2}\right) = \sin\left(A + \frac{C}{2}\right)$$
+                    For angles in $(0, 180^\circ)$, sine values are equal if and only if the angles are either equal or supplementary:
+                    <ol>
+                        <li><strong>Equal Angles:</strong> $A + \frac{B}{2} = A + \frac{C}{2} \implies B = C \implies \mathbf{AB = AC}$ (Isosceles).</li>
+                        <li><strong>Supplementary Angles:</strong> $\left(A + \frac{B}{2}\right) + \left(A + \frac{C}{2}\right) = 180^\circ \implies 2A + \frac{B+C}{2} = 180^\circ$.<br>
+                        Since $B + C = 180^\circ - A$:
+                        $$2A + \frac{180^\circ - A}{2} = 180^\circ \implies \frac{3A}{2} = 90^\circ \implies \mathbf{\angle A = 60^\circ}$$
+                        </li>
+                    </ol>
+                    </li>
+                </ul>
+                <p>This establishes conclusively that <strong>in ANY triangle with $\angle A = 60^\circ$, we have $IE = IF$ identically</strong>, even when the triangle is completely scalene ($AB \neq AC$)!</p>
+
+                <p><strong>4. Rigorous Numerical Counterexample:</strong></p>
+                <p>Consider the integer triangle with side lengths:</p>
+                $$\mathbf{a = BC = 7, \quad b = AC = 5, \quad c = AB = 8}$$
+
+                <div class="clean-diagram-inline">
+                    <svg width="480" height="260" viewBox="0 0 480 260">
+                        <!-- Triangle ABC: Scalene with angle A = 60 deg -->
+                        <polygon points="190,40 50,220 430,220" fill="rgba(249, 115, 22, 0.05)" stroke="var(--brand-orange)" stroke-width="2.5"/>
+                        <text x="185" y="30" font-size="14" font-weight="bold" fill="var(--brand-orange)">A (60°)</text>
+                        <text x="30" y="235" font-size="14" font-weight="bold" fill="var(--blue-border)">B</text>
+                        <text x="438" y="235" font-size="14" font-weight="bold" fill="var(--blue-border)">C</text>
+
+                        <!-- Side lengths -->
+                        <text x="100" y="120" font-size="13" font-weight="bold" fill="#94a3b8">c = AB = 8</text>
+                        <text x="320" y="120" font-size="13" font-weight="bold" fill="#94a3b8">b = AC = 5</text>
+                        <text x="230" y="240" font-size="13" font-weight="bold" fill="#94a3b8">a = BC = 7</text>
+
+                        <!-- Incenter I -->
+                        <circle cx="215" cy="158" r="4.5" fill="#fde047" stroke="#000" stroke-width="1"/>
+                        <text x="225" y="158" font-size="13" font-weight="bold" fill="#fde047">I</text>
+
+                        <!-- Bisector BE to AC -->
+                        <line x1="50" y1="220" x2="338" y2="151" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4,2"/>
+                        <circle cx="338" cy="151" r="3.5" fill="#38bdf8"/>
+                        <text x="348" y="156" font-size="13" font-weight="bold" fill="#38bdf8">E</text>
+
+                        <!-- Bisector CF to AB -->
+                        <line x1="430" y1="220" x2="109" y2="144" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4,2"/>
+                        <circle cx="109" cy="144" r="3.5" fill="#34d399"/>
+                        <text x="90" y="148" font-size="13" font-weight="bold" fill="#34d399">F</text>
+
+                        <!-- Emphasized segments IE and IF -->
+                        <line x1="215" y1="158" x2="338" y2="151" stroke="#f43f5e" stroke-width="3.5"/>
+                        <line x1="215" y1="158" x2="109" y2="144" stroke="#f43f5e" stroke-width="3.5"/>
+                        <text x="250" y="145" font-size="12" font-weight="bold" fill="#f43f5e">IE = 2√7/3</text>
+                        <text x="130" y="145" font-size="12" font-weight="bold" fill="#f43f5e">IF = 2√7/3</text>
+                    </svg>
+                    <div class="diagram-caption">Figure 9.1b: Counterexample showing scalene $\triangle ABC$ ($a=7, b=5, c=8$, $\angle A = 60^\circ$). Here $IE = IF = \frac{2\sqrt{7}}{3}$, yet $AB \neq AC$.</div>
+                </div>
+
+                <div class="table-container" style="margin: 16px 0;">
+                    <table class="truth-table">
+                        <thead>
+                            <tr>
+                                <th>Geometric Parameter</th>
+                                <th>Mathematical Formula</th>
+                                <th>Calculation for $a=7, b=5, c=8$</th>
+                                <th>Exact / Computed Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Triangle Inequalities</strong></td>
+                                <td>$a+b>c, \; b+c>a, \; c+a>b$</td>
+                                <td>$7+5=12>8, \; 5+8=13>7, \; 8+7=15>5$</td>
+                                <td><span class="truth-badge badge-true">Strictly Valid Triangle</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Included Angle $\angle A$</strong></td>
+                                <td>$\cos A = \frac{b^2+c^2-a^2}{2bc}$</td>
+                                <td>$\frac{5^2+8^2-7^2}{2(5)(8)} = \frac{25+64-49}{80} = \frac{40}{80} = \frac{1}{2}$</td>
+                                <td><strong>$\angle A = 60^\circ$</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Side Comparison</strong></td>
+                                <td>$AB = c, \; AC = b$</td>
+                                <td>$c = 8, \; b = 5$</td>
+                                <td><strong>$AB \neq AC$ (Scalene)</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Semi-perimeter $s$</strong></td>
+                                <td>$\frac{a+b+c}{2}$</td>
+                                <td>$\frac{7+5+8}{2} = 10$</td>
+                                <td>$s = 10$</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Full Bisector $BE$</strong></td>
+                                <td>$\frac{2\sqrt{acs(s-b)}}{a+c}$</td>
+                                <td>$\frac{2\sqrt{7 \times 8 \times 10 \times 5}}{7+8} = \frac{2\sqrt{2800}}{15} = \frac{40\sqrt{7}}{15}$</td>
+                                <td>$\frac{8\sqrt{7}}{3} \approx 7.05538$</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Segment $IE$</strong></td>
+                                <td>$\frac{b}{2s} \times BE$</td>
+                                <td>$\frac{5}{20} \times \frac{8\sqrt{7}}{3} = \frac{1}{4} \times \frac{8\sqrt{7}}{3}$</td>
+                                <td><strong>$IE = \frac{2\sqrt{7}}{3} \approx 1.763834$</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Full Bisector $CF$</strong></td>
+                                <td>$\frac{2\sqrt{abs(s-c)}}{a+b}$</td>
+                                <td>$\frac{2\sqrt{7 \times 5 \times 10 \times 2}}{7+5} = \frac{2\sqrt{700}}{12} = \frac{20\sqrt{7}}{12}$</td>
+                                <td>$\frac{5\sqrt{7}}{3} \approx 4.40958$</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Segment $IF$</strong></td>
+                                <td>$\frac{c}{2s} \times CF$</td>
+                                <td>$\frac{8}{20} \times \frac{5\sqrt{7}}{3} = \frac{2}{5} \times \frac{5\sqrt{7}}{3}$</td>
+                                <td><strong>$IF = \frac{2\sqrt{7}}{3} \approx 1.763834$</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p><strong>Final Verdict:</strong> In this valid, non-degenerate triangle, both extended segments are identically equal ($IE = IF = \frac{2\sqrt{7}}{3}$), yet $AB = 8$ and $AC = 5$ are unequal ($AB \neq AC$). Therefore, $IE = IF$ does <strong>not</strong> necessarily imply $AB = AC$. <strong>The converse is FALSE.</strong></p>
             </div>
         </div>
 
@@ -1195,6 +1384,16 @@
         if (localStorage.getItem('dark-mode') === 'true') {
             document.documentElement.classList.add('dark-mode');
         }
+    </script>
+    <!-- MathJax Auto-Typeset Guarantee -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise().catch(function (err) {
+                    console.warn('MathJax typeset error: ', err);
+                });
+            }
+        });
     </script>
 </body>
 </html>
